@@ -421,7 +421,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    {type:'embed',src:'logboek_3.html',cap:'',nocap:true,manual:true}
   ]}});
   EPS.forEach(function(e){if(e.id===2){e.title='MH2.3: Toekomstverkenningen';e.sum='De ethische keuzes bij het podracen in Hal 5, drie fases van het ontwerp en onze Future Worldbuilding.';e.status='Eerste versie';e.thumb='podrace_ai_overzicht.jpg';e.music={id:'podrace_muziek.mp3',start:0,vol:10};e.slides=[
-    I('info_i01.png','Infographic: wat we laten zien, het ontwerp, de ethische keuzes en de toekomst',14),
+    V(I('info_i01.png','Infographic: wat we laten zien, het ontwerp, de ethische keuzes en de toekomst',39),['p1']),
     I('info_i02.png','Infographic: het ontwerp van de podracebaan in vijf fases',16),
     {type:'img',src:'collage_fase1.jpg',cap:'Fase 1: voor, na, de start en de brug',sub:'Linksboven de eerste versie, rechtsboven de acht met brug. Onder de startgrid en de brug zelf.',alt:'Collage fase 1',dur:9},
     {type:'img',src:'collage_fase23_a.jpg',cap:'Fase 2 links, fase 3 rechts: overzicht en canyon',sub:'Dezelfde plekken in twee versies. Links echt licht en materialen, rechts meer Mos Espa.',alt:'Collage fase 2 en 3, overzicht en canyon',dur:9},
@@ -437,17 +437,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     {type:'img',src:'podrace_blender_finish.jpg',cap:'De finish in Blender',sub:'Dezelfde baan in het Blender bestand, nu met de geblokte finishpoort boven de startlijn. Het podium en de uitgangsboog zijn ook toegevoegd, maar zitten buiten dit beeld. De karts zijn in Blender nog eenvoudige blokvormen en de AI beelden laten het uiteindelijke uiterlijk zien.',alt:'Blender render: finishpoort boven de startgrid',dur:7},
     {type:'img',src:'podrace_blender_podium.jpg',cap:'Het podium naast de finish',sub:'Drie zandstenen blokken van verschillende hoogte, in dezelfde stijl als de rotsen in de hal. Hier staan de top drie na de heat.',alt:'Blender render: podium bij de finish',dur:6},
     {type:'img',src:'podrace_blender_uitgang.jpg',cap:'De uitgangsboog',sub:'Twee zandstenen palen met een zware dwarsbalk. Hier verlaten de gasten de baan richting de Imperial bar.',alt:'Blender render: uitgangsboog van Hal 5',dur:6},
-    I('info_i04.png','Infographic: haalbaarheid en kosten van het karten, 130.000 tot 410.000 dollar',18),
+    V(I('info_i04.png','Infographic: haalbaarheid en kosten van het karten, 130.000 tot 410.000 dollar',18),['p2a']),
     {type:'img',src:'podrace_ai16_poort.jpg',cap:'De poort naar Hal 5',sub:'Gasten lopen vanaf het Tatooine plein door een zware poort van zandsteen en donker metaal. Door de opening zie je al de baan met gestreepte barrières. Zo voelt de overgang als een stap in een andere zone en niet als een zaalwissel.',alt:'AI concept: poort van het plein naar de podracebaan',dur:7},
     {type:'img',src:'podrace_ai16_finish.jpg',cap:'De finish en de uitgang',sub:'Onder de geblokte finishpoort komen de karts binnen. Op het scherm draait een replay en daarnaast staat een podium voor de foto. De gast loopt rechts door de boog naar de bar, dus de route eindigt in de horeca.',alt:'AI concept: finish, podium en uitgang naar de bar',dur:7},
-    I('info_i05.png','Infographic: doorstroom, ongeveer 40 tot 48 gasten per uur',14),
-    I('info_i06.png','Infographic: de route van de gast van plein tot Imperial horeca',14),
+    V(I('info_i05.png','Infographic: doorstroom, ongeveer 40 tot 48 gasten per uur',14),['p2b']),
+    V(I('info_i06.png','Infographic: de route van de gast van plein tot Imperial horeca',14),['p2c']),
     I('info_i07.png','Infographic: reactie van de opdrachtgever op de film',14),
     I('info_i08.png','Infographic: beelden voor de schermen in de hal',14),
     {type:'img',src:'collage_schermen.jpg',cap:'Vier beelden voor de schermen',sub:'Canyon, woestijn met zonsondergang, langs de tribune en een andere racer inhalen.',alt:'Collage beelden voor de schermen',dur:8},
     {type:'img',src:'podrace_scherm_1_canyon.jpg',cap:'Scherm: door de canyon',sub:'Op volle snelheid tussen de rotswanden.',alt:'Beeld voor de schermen, canyon',dur:5},
     I('info_i09.png','Infographic: onze keuzes in het kort',14),
-    I('info_l01.png','Infographic uit de les: directe impact, indirecte impact en externaliteit',16),
+    V(I('info_l01.png','Infographic uit de les: directe impact, indirecte impact en externaliteit',16),['p2d']),
     I('info_l02.png','Infographic uit de les: pre productie, productie en distributie',14),
     I('info_l03.png','Infographic uit de les: zes lenzen voor een mediaformat',16),
     I('info_l04.png','Infographic: van analyse naar keuze, voorbeelden uit de les en de podrace',18),
@@ -567,7 +567,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}}
     if(ac&&ac.state==='suspended'){try{ac.resume()}catch(e){}}
   }
-  var VO={v1a:'Goedenavond. Ik ben gevraagd deze eerste aflevering te introduceren, en dat zal ik met de grootste beleefdheid doen.',v1b:'Mijn naam is C-3PO en dit is mijn vriend R2-D2.',v2a:'Blok vijf is afgerond. De concepten zijn gepitcht en werden goed ontvangen.',v2b:'Nu komt het moeilijke deel: ze echt maken.',v2c:'Elke reis heeft een locatie nodig, en deze drie kozen de RAI in Amsterdam.',v2d:'Hij is enorm, goed bereikbaar met de trein en bekend bij bezoekers.',v2e:'Alleen de Europahal beslaat, naar ik heb begrepen, vijftienduizend vierkante meter en is een rijksmonument.',v3a:'Een verstandige keuze, zelfs naar droid maatstaven.',v3b:'Om het goed te bouwen vroegen ze een collega van mij, een droid genaamd Claude, de hal te bestuderen.',v3c:'Claude maakte een compleet grijs model dat je op je gemak kunt draaien en verkennen.',v3d:'Ik verzeker je: het is veel minder stoffig dan het echte werk.'};
+  var VO={v1a:'Goedenavond. Ik ben gevraagd deze eerste aflevering te introduceren, en dat zal ik met de grootste beleefdheid doen.',v1b:'Mijn naam is C-3PO en dit is mijn vriend R2-D2.',v2a:'Blok vijf is afgerond. De concepten zijn gepitcht en werden goed ontvangen.',v2b:'Nu komt het moeilijke deel: ze echt maken.',v2c:'Elke reis heeft een locatie nodig, en deze drie kozen de RAI in Amsterdam.',v2d:'Hij is enorm, goed bereikbaar met de trein en bekend bij bezoekers.',v2e:'Alleen de Europahal beslaat, naar ik heb begrepen, vijftienduizend vierkante meter en is een rijksmonument.',v3a:'Een verstandige keuze, zelfs naar droid maatstaven.',v3b:'Om het goed te bouwen vroegen ze een collega van mij, een droid genaamd Claude, de hal te bestuderen.',v3c:'Claude maakte een compleet grijs model dat je op je gemak kunt draaien en verkennen.',v3d:'Ik verzeker je: het is veel minder stoffig dan het echte werk.',p2a:'A kart is around five to twelve thousand dollars. An indoor track is sixty to one hundred sixty thousand. Together, roughly one hundred thirty to four hundred ten thousand dollars. That is an indication, not a quote.',p2b:'With ten karts, about forty guests can race every hour.',p2c:'The VR is limited to Tatooine and the immersive intro. The podrace stays a concept.',p2d:'The team also learned to judge impact, and to look ahead to the year twenty forty.',p1:'Good evening. This is episode two, and I am afraid it is about the podrace. First, the design. It was built in five phases, from a rough shape to the final details. The last phase is the AI layer. It turns plain Blender renders into sand, light and dust. There is also a film for the clients. It shows modified go karts racing as pods. I must warn you, the karts still block some of the shapes. That is a worry. Now, the question everyone asks. Can it be built, and what will it cost?'};
   var voOn=true,voQ=[],voTok=0,voEl=new Audio(),voAn=null,voBuf=null,voRaf=0,duckOn=false;
   var voBox=$('vo'),voTxt=voBox.querySelector('.st'),voAv=voBox.querySelector('.av');
   voEl.preload='auto';
