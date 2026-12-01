@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Productdemo Star Wars Xperience</title>
+<style>
+@font-face{font-family:SX;src:url(fonts/saira-extra-condensed-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:SX;src:url(fonts/saira-extra-condensed-latin-900-normal.woff2) format('woff2');font-weight:900}
+@font-face{font-family:SA;src:url(fonts/saira-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:SA;src:url(fonts/saira-latin-500-normal.woff2) format('woff2');font-weight:500}
+:root{--y:#ffe81f;--b:#4bd5ee;--w:#efe9dc;--m:#9aa0ad;--k:#03040a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--k);height:100%;overflow:hidden;font-family:SA,Arial,sans-serif;color:var(--w)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.s{position:absolute;inset:0;width:1920px;height:1080px;background:#03040a url(img/stars.jpg) center/cover;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s}
+.s.on{opacity:1;pointer-events:auto}
+.ep{font:800 34px/1 SX,Impact,sans-serif;letter-spacing:.14em;color:var(--y);text-transform:uppercase}
+h1,h2{font-family:SX,Impact,sans-serif;font-weight:900;color:var(--y);text-transform:uppercase;margin:0;line-height:.92;letter-spacing:.02em}
+h2{font-size:108px}
+p{margin:0;font-size:34px;line-height:1.38;color:var(--w)}
+.lead{max-width:640px}
+.pad{position:absolute;left:110px;top:96px}
+.fig{position:absolute;overflow:hidden;background:#111;border:2px solid rgba(255,232,31,.35)}
+.fig img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{position:absolute;left:0;bottom:0;padding:10px 18px;background:rgba(3,4,10,.82);font:800 28px/1 SX,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--y)}
+.lab.b{color:var(--b)}
+.ph{position:absolute;border:3px dashed var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,232,31,.04);text-align:center}
+.ph b{font:800 44px/1 SX,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--y)}
+.ph span{font-size:26px;color:var(--m)}
+.num{position:absolute;right:56px;bottom:40px;font:800 26px/1 SX,sans-serif;letter-spacing:.2em;color:var(--m)}
+.arrow{position:absolute;font:900 90px/1 SX,sans-serif;color:var(--y)}
+.chips{display:flex;flex-direction:column;gap:14px;margin-top:40px}
+.chip{display:flex;align-items:center;gap:18px;font-size:30px}
+.chip i{display:inline-block;width:22px;height:22px;border-radius:50%;flex:none}
+.who{font:800 30px/1 SX,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--b);margin:16px 0 0}
+/* bediening */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:500 14px SA,sans-serif;color:var(--m);opacity:.15;transition:opacity .3s}
+#ui:hover{opacity:1}
+#ui a,#ui button{color:var(--y);background:none;border:1px solid rgba(255,232,31,.5);padding:6px 12px;font:inherit;cursor:pointer;text-decoration:none;margin-left:8px}
+body.print{overflow:visible;height:auto}
+body.print #stage{position:static;transform:none!important;width:auto;height:auto}
+body.print .s{position:relative;opacity:1;page-break-after:always;break-after:page;transition:none}
+body.print #ui{display:none}
+@page{size:1920px 1080px;margin:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="s">
+  <p style="position:absolute;left:0;right:0;top:250px;text-align:center;color:var(--b);font-size:40px">Lang geleden, in een hal niet ver hiervandaan...</p>
+  <h1 style="position:absolute;left:0;right:0;top:380px;text-align:center;font-size:190px">Star Wars<br>Xperience</h1>
+  <div class="ep" style="position:absolute;left:0;right:0;top:770px;text-align:center">Productdemo</div>
+  <p style="position:absolute;left:0;right:0;top:830px;text-align:center;color:var(--m);font-size:28px">Coen Geldof, Stan Geldof en Elvin Spooren</p>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode I</div><h2 style="margin-top:18px">Van concept<br>naar locatie</h2>
+  <p class="lead" style="margin-top:34px">In blok 5 waren het losse concepten. Nu hebben ze een echte plek: de RAI Amsterdam. Elke hal krijgt een deel van de Xperience.</p>
+  <div class="chips">
+   <div class="chip"><i style="background:#7b5cd6"></i>Opening: de Force</div>
+   <div class="chip"><i style="background:#c99a2e"></i>Keuzezaal: Jedi of Sith</div>
+   <div class="chip"><i style="background:#d9b26a"></i>Plein van Tatooine</div>
+   <div class="chip"><i style="background:#e07b39"></i>Podrace, klimmen, lasergame</div>
+  </div></div>
+  <div class="fig" style="left:820px;top:150px;width:1010px;height:598px"><img src="img/rai_plan.jpg" alt="RAI Amsterdam als grijs model met de voorgestelde indeling per hal"></div>
+  <p style="position:absolute;left:820px;top:770px;font-size:24px;color:var(--m)">Voorstel indeling in ons eigen model van de RAI</p>
+  <div class="num">02</div>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode II</div><h2 style="margin-top:18px">De RAI nagebouwd</h2></div>
+  <div class="fig" style="left:110px;top:360px;width:800px;height:473px"><img src="img/rai_grijs.jpg" alt="Grijs model van de RAI"><div class="lab b">1. Grijs model, schaal 1:1</div></div>
+  <div class="arrow" style="left:928px;top:540px">&rsaquo;</div>
+  <div class="fig" style="left:1010px;top:360px;width:800px;height:473px"><img src="img/blender_1.jpg" alt="De Europahal in Blender"><div class="lab">2. Blender, met het echte dak</div></div>
+  <p style="position:absolute;left:110px;top:880px;width:1700px;font-size:30px">Eerst de maten en hallen van de RAI als blokken. Daarna de Europahal in Blender, met het dak dat er echt in zit.</p>
+  <div class="num">03</div>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode III</div><h2 style="margin-top:18px">Tatooine met AI</h2></div>
+  <div class="fig" style="left:110px;top:360px;width:840px;height:473px"><img src="img/blender_6.jpg" alt="Droid shop in Blender"><div class="lab b">Blender</div></div>
+  <div class="fig" style="left:970px;top:360px;width:840px;height:473px"><img src="img/ai_6.jpg" alt="Droid shop met de AI laag"><div class="lab">Met de AI laag</div></div>
+  <p style="position:absolute;left:110px;top:880px;width:1700px;font-size:30px">Blender bepaalt de vorm, de plek en de camera. De AI laag maakt er een echte filmset van.</p>
+  <div class="num">04</div>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode III</div><h2 style="margin-top:18px">Zelfde plek, echte set</h2></div>
+  <div class="fig" style="left:110px;top:360px;width:552px;height:470px"><img src="img/ai_7.jpg" alt="Cantina bar"><div class="lab">Cantina</div></div>
+  <div class="fig" style="left:684px;top:360px;width:552px;height:470px"><img src="img/ai_8.jpg" alt="Eetwijk"><div class="lab">Eetwijk</div></div>
+  <div class="fig" style="left:1258px;top:360px;width:552px;height:470px"><img src="img/ai_10.jpg" alt="Kledingwinkel"><div class="lab">Kleding</div></div>
+  <p style="position:absolute;left:110px;top:880px;width:1700px;font-size:30px">Elke plek op het plein bestaat eerst in Blender. Zo blijft het haalbaar voor de propbouwers.</p>
+  <div class="num">05</div>
+</section>
+
+<section class="s">
+  <div class="fig" style="left:0;top:0;width:1920px;height:1080px;border:0"><img src="img/xp_tat_plein.jpg" alt="Het plein van Tatooine in 3D"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,4,10,.92) 0,rgba(3,4,10,.7) 38%,rgba(3,4,10,0) 62%)"></div>
+  <div class="pad"><div class="ep">Episode IV</div><h2 style="margin-top:18px">Tatooine in 3D</h2>
+  <p class="lead" style="margin-top:34px">Tatooine staat in Blender als echte ruimte in de Europahal, geen los plaatje.</p>
+  <p class="lead" style="margin-top:24px;color:var(--b)">Volgende stap: er met een VR bril doorheen lopen.</p></div>
+  <div class="fig" style="left:110px;top:640px;width:330px;height:186px"><img src="img/xp_tat_markt.jpg" alt="Markt"></div>
+  <div class="fig" style="left:460px;top:640px;width:330px;height:186px"><img src="img/xp_tat_cantina.jpg" alt="Cantina"></div>
+  <div class="num">06</div>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode V</div><h2 style="margin-top:18px">Concepten, licht uitgewerkt</h2></div>
+  <div class="fig" style="left:110px;top:340px;width:552px;height:420px"><img src="img/kart_ai_overzicht.jpg" alt="Kartbaan in hal 5"></div>
+  <div class="ph" style="left:684px;top:340px;width:552px;height:420px"><b>Beeld klimmen</b><span>volgt van Elvin</span></div>
+  <div class="ph" style="left:1258px;top:340px;width:552px;height:420px"><b>Beeld lasergame</b><span>volgt van Stan</span></div>
+  <div style="position:absolute;left:110px;top:790px;width:552px"><div class="ep" style="font-size:40px">Karten</div><div class="who">Coen, hal 5</div></div>
+  <div style="position:absolute;left:684px;top:790px;width:552px"><div class="ep" style="font-size:40px">Klimmen</div><div class="who">Elvin, Dagobah</div></div>
+  <div style="position:absolute;left:1258px;top:790px;width:552px"><div class="ep" style="font-size:40px">Lasergamen</div><div class="who">Stan, hal 7</div></div>
+  <div class="num">07</div>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode V</div><h2 style="margin-top:18px">Karten in<br>Tatooine stijl</h2>
+  <p class="lead" style="margin-top:34px">Echt karten op een echte baan in hal 5, tegen de andere racers. De karts worden omgebouwd tot pods.</p></div>
+  <div class="fig" style="left:860px;top:110px;width:950px;height:536px"><img src="img/kart_ai17_kartconcept.jpg" alt="Kart omgebouwd tot podracer"></div>
+  <div class="fig" style="left:860px;top:666px;width:950px;height:300px"><img src="img/kart_ai16_finish.jpg" alt="Finish van de kartbaan" style="object-position:center 60%"></div>
+  <div class="num">08</div>
+</section>
+
+<section class="s">
+  <div class="pad"><div class="ep">Episode VI</div><h2 style="margin-top:18px">Immersive Force</h2>
+  <p class="lead" style="margin-top:34px">De opening van de Xperience in hal 13. Hier begint je reis, nog voordat je kiest tussen Jedi en Sith.</p>
+  <div class="who" style="margin-top:28px">Gebouwd door Elvin</div></div>
+  <div class="ph" style="left:860px;top:150px;width:950px;height:690px"><b>Beeld Immersive Force</b><span>volgt van Elvin</span></div>
+  <div class="num">09</div>
+</section>
+
+<section class="s">
+  <h1 style="position:absolute;left:0;right:0;top:360px;text-align:center;font-size:150px">Wordt vervolgd</h1>
+  <p style="position:absolute;left:0;right:0;top:560px;text-align:center;color:var(--b);font-size:40px">Vragen en feedback zijn welkom</p>
+  <p style="position:absolute;left:0;right:0;top:820px;text-align:center;color:var(--m);font-size:26px">geldof71.github.io/starwars-xperience-proces</p>
+</section>
+
+</div>
+<div id="ui"><span id="cnt"></span><span>Pijltjes of klik om te bladeren, F voor volledig scherm<a href="Productdemo_Star_Wars_Xperience.pdf" download>PDF</a><a href="Productdemo_Star_Wars_Xperience.pptx" download>PowerPoint</a></span></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.s')),i=0,st=document.getElementById('stage');
+if(location.search.indexOf('print')>=0){document.body.classList.add('print');S.forEach(function(s){s.classList.add('on')});return}
+var h=location.hash.match(/^#s(\d+)$/);if(h)i=Math.max(0,Math.min(S.length-1,h[1]-1));
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+') translate(-50%,-50%)';st.style.left='50%';st.style.top='50%';st.style.transform='translate(-50%,-50%) scale('+k+')';st.style.transformOrigin='center center'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});document.getElementById('cnt').textContent=(i+1)+' / '+S.length}
+addEventListener('resize',fit);fit();go(i);
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){go(i+1);e.preventDefault()}if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){go(i-1);e.preventDefault()}if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+document.getElementById('stage').addEventListener('click',function(e){go(e.clientX<innerWidth/3?i-1:i+1)});
+})();
+</script>
+</body>
+</html>
