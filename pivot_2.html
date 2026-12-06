@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro Geonosis sounddesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1220;--panel:#261a2c;--line:#3d2c44;--ink:#f3e7da;--quiet:#bba99f;--sand:#e8a04a;--rust:#d9643a;--jedi:#6aa6ff;--sith:#ff6250}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6.4vw,64px);text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--sand)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:linear-gradient(180deg,#2a1730,var(--bg))}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:22px}
+.sub{color:var(--quiet);font-size:17px;margin-top:10px}
+.player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--sand);color:#1b1220;cursor:pointer;display:grid;place-items:center;flex:none}
+.play:focus-visible,.seg button:focus-visible,.chip:focus-visible,.copy:focus-visible{outline:3px solid var(--jedi);outline-offset:2px}
+.play svg{width:22px;height:22px}
+.time{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;min-width:92px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--quiet);padding:0 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--rust);color:#fff}
+.fig{position:relative;height:clamp(240px,34vw,380px);border-radius:16px;background:radial-gradient(120% 90% at 50% 110%,#3b1f2a,#1f1526 70%);border:1px solid var(--line);cursor:pointer;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#1f1526;stroke-width:4px}
+.cap{color:var(--quiet);font-size:14px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:500 14px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chip b{color:var(--sand);font-variant-numeric:tabular-nums;margin-right:6px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-block:1px solid var(--line)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav.scroll a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}}
+section{border-bottom:1px solid var(--line)}
+.lead{font-size:18px;max-width:72ch}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:22px 0 26px;position:relative}
+.route::before{content:"";position:absolute;left:12px;right:12px;top:15px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--quiet),var(--sand) 40%,var(--rust) 75%,var(--sand))}
+.stop{position:relative;padding:40px 14px 0 0}
+.stop::before{content:"";position:absolute;left:4px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--sand)}
+.stop.on::before{border-color:var(--rust);background:var(--rust)}
+.stop p{color:var(--quiet);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--quiet);background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:var(--sand)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px}
+.tag.j{background:color-mix(in srgb,var(--jedi) 22%,transparent);color:var(--jedi)}
+.tag.s{background:color-mix(in srgb,var(--sith) 22%,transparent);color:var(--sith)}
+.prompt{position:relative;margin:10px 0 18px}
+pre{margin:0;background:#140d18;border:1px solid var(--line);border-radius:12px;padding:16px 18px;padding-top:44px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#e9dccf}
+.copy{position:absolute;top:8px;right:8px;font:600 13px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:32px;padding:0 12px;cursor:pointer}
+.verdict{font-weight:600}
+.verdict.no{color:var(--sith)}
+.verdict.yes{color:#7fd18a}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.files code{font-size:14px;color:var(--sand);overflow-wrap:anywhere}
+.files p{font-size:15px;color:var(--quiet);margin:6px 0 0}
+footer{color:var(--quiet);font-size:14px}
+@media(max-width:760px){.head{grid-template-columns:1fr}.cols,.files{grid-template-columns:1fr}.route{grid-template-columns:1fr 1fr;row-gap:8px}.route::before{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--quiet);font-weight:600}.stack td.t{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div class="head">
+<div>
+<h1>Intro Geonosis</h1>
+<p class="sub">Sounddesign voor de lasergame in Hal 7 · de muziek die speelt zodra de deur van de briefingsluis dichtgaat</p>
+</div>
+<div class="player" role="group" aria-label="Speler">
+<button class="play" id="play" aria-label="Afspelen"><svg viewBox="0 0 24 24" id="ico"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></button>
+<span class="time" id="time">0:00 / 1:55</span>
+<div class="seg" role="group" aria-label="Versie">
+<button id="vMaster" aria-pressed="true">Master</button>
+<button id="vRuw" aria-pressed="false">Ruw</button>
+</div>
+</div>
+</div>
+<div class="fig" id="fig" aria-label="Luidheid van de intro over de tijd; klik om naar dat moment te springen"><svg id="curve"></svg></div>
+<p class="cap">Luidheid van de gemasterde intro, gemeten per halve seconde. Klik in de curve of op een moment hieronder om ernaartoe te springen.</p>
+<div class="chips" id="chips"></div>
+<details class="cap" style="margin-top:14px"><summary style="cursor:pointer">Werkt de knop niet? Gebruik de gewone speler</summary><p style="margin-top:8px">Master</p><audio controls preload="none" src="audio/intro_geonosis_master.m4a" style="width:100%;max-width:520px"></audio><p style="margin-top:8px">Ruw</p><audio controls preload="none" src="audio/intro_geonosis_ruw.mp3" style="width:100%;max-width:520px"></audio></details>
+<audio id="aMaster" src="audio/intro_geonosis_master.m4a" preload="metadata"></audio>
+<audio id="aRuw" src="audio/intro_geonosis_ruw.mp3" preload="metadata"></audio>
+</div>
+</header>
+<nav class="scroll" aria-label="Onderdelen">
+<a href="#brainstorm">1 Brainstorm</a><a href="#compositie">2 Compositie</a><a href="#instrumenten">3 Instrumenten en prompts</a><a href="#intro">4 De intro</a><a href="#reflectie">5 Reflectie</a>
+</nav>
+
+<section class="band" id="brainstorm"><div class="wrap">
+<h2>1. De intro begint als de deur achter je dichtgaat</h2>
+<p class="lead">Dat moment in de briefingsluis is ons 'game opstart'-moment. De muziek bouwt op tot de deur naar de arena opengaat, zoals een game eerst een logo, dan een opbouw en pas daarna het menu laat zien.</p>
+<div class="route">
+<div class="stop"><h3>Foyer</h3><p>Zacht Geonosis-ambient: woestijnwind en verre insectenklikken. Je hoort waar je heen gaat voordat je het ziet.</p></div>
+<div class="stop"><h3>Gearkamer</h3><p>Lage, ritmische pulsen als 'opladen'. De vesten klikken aan.</p></div>
+<div class="stop on"><h3>Briefingsluis</h3><p>Deur dicht: de intro start, met de video van Captain Rex of TX-7 erbij.</p></div>
+<div class="stop"><h3>Arena</h3><p>De muziek piekt en valt weg in de echte haze en stilte van de hal.</p></div>
+</div>
+<div class="cols">
+<div class="card"><h3>Ideeën die we meenamen</h3><ul>
+<li>Geluiden uit de wereld zelf: zandwind, Geonosiaanse vleugels, het arenapubliek, een landend gunship.</li>
+<li>Twee kanten, één thema: dezelfde melodie klinkt heldhaftig voor de Jedi en dreigend voor de Sith.</li>
+<li>Een hartslag onder de opbouw: je voelt dat het spel elk moment kan beginnen.</li></ul></div>
+<div class="card"><h3>Gewenst gevoel</h3><p>Avontuurlijk en spannend, met een grote filmische 'wow' precies als de deur opengaat. Daarna moet het stil worden, zodat spelers het spel in lopen in plaats van naar muziek te luisteren.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="compositie"><div class="wrap">
+<h2>2. Compositie: van stilte naar een groot orkest, met een omslag in het midden</h2>
+<p class="lead">Het plan duurt ongeveer 2 minuten. Elk deel heeft een eigen geluid en een eigen gevoel.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Tijd</th><th>Deel</th><th>Wat je hoort</th><th>Hoe je het hoort</th><th>Gevoel</th></tr></thead><tbody id="comp"></tbody></table></div>
+</div></section>
+
+<section class="band" id="instrumenten"><div class="wrap">
+<h2>3. Koper voorop, slagwerk en geluiden van Geonosis</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Gevoel</th><th>Instrumenten</th><th>Waarom</th></tr></thead><tbody id="inst"></tbody></table></div>
+<h3 style="margin-top:30px">Prompt 1: met Star Wars erin</h3>
+<div class="prompt"><button class="copy" data-c="p1">Kopiëren</button><pre id="p1">Star Wars intro music in the style of John Williams, epic orchestral space opera fanfare</pre></div>
+<p class="verdict no">Geweigerd: de muziek-AI maakt niets als de prompt een franchise of componist noemt, om bestaande muziek niet na te maken.</p>
+<h3 style="margin-top:24px">Prompt 2: verfijnd, de stijl in eigen woorden</h3>
+<p>We haalden de namen weg, beschreven wat de stijl kenmerkt (space opera, filmscore uit de late jaren 70, koper voorop, koor zonder tekst) en zetten de compositie seconde voor seconde in de prompt.</p>
+<div class="prompt"><button class="copy" data-c="p2">Kopiëren</button><pre id="p2">Cinematic space-opera orchestral intro for a sci-fi desert planet battle arena, instrumental, about 2 minutes. 0:00-0:10 near silence: desert wind, distant insect clicks and buzzing wings, wide and soft. 0:10-0:20 a single low brass hit with a huge taiko drum, then a bold three-note heroic horn motif with long hall reverb. 0:20-0:45 tension build: driving low string ostinato in 4/4, heartbeat sub pulse, ticking snare, a distant roaring arena crowd, rising slowly. 0:45-1:15 full symphony orchestra: soaring heroic trumpet theme in a major key, wordless choir 'ah', thundering timpani and taiko, adventurous and triumphant. 1:15-1:35 dark turn: the same theme in minor on low trombones, tuba and bassoon, metallic mechanical percussion, menacing, slower. 1:35-1:55 climax: heroic and menacing versions together, snare roll, choir at full power, epic crescendo. 1:55-2:05 one final massive orchestral hit, then sudden silence with only wind and reverb tail. Lush late-1970s film score sound, brass-led, sweeping strings, no electronic beats, no vocals with words.</pre></div>
+<p class="verdict yes">Gelukt: de sfeer van een klassieke space-operafilm, met een eigen melodie.</p>
+</div></section>
+
+<section class="band" id="intro"><div class="wrap">
+<h2>4. De intro: 1:55, gemaakt met ElevenLabs Music en zelf gemasterd</h2>
+<p class="lead">Instrumentaal, binnen de eis van 1 tot 3 minuten. Omdat deze muziek-AI geen mastering-knop heeft zoals Suno, hebben we de master zelf gemaakt.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Stap</th><th>Wat</th><th>Resultaat</th></tr></thead><tbody id="steps"></tbody></table></div>
+<div class="cols" style="margin-top:24px">
+<div class="card"><h3>Plan tegenover resultaat</h3><p>De AI volgt de grote lijn: stil begin, koperstoot, vol orkest, omslag en stilte aan het eind. De opbouw van 0:20 tot 0:45 is korter dan gepland: na de stoot volgt een adempauze en vanaf 0:21 speelt meteen het hele orkest. De omslag zit op 1:17 en de stilte begint al op 1:48, waardoor de track 10 seconden korter is dan het plan.</p></div>
+<div class="card"><h3>Mastering</h3><ul><li>Rommel onder 25 Hz weggefilterd</li><li>Zachte compressie, 2:1 boven −18 dB</li><li>Luidheid naar ongeveer −14 LUFS (streamingniveau)</li><li>Pieken begrensd op −1 dBFS, korte fade-in</li></ul><p style="margin-top:10px">Zet de speler bovenaan op Ruw en op Master om het verschil te horen: de master is ongeveer 3 dB voller.</p></div>
+</div>
+<div class="files">
+<div class="card"><code>intro_geonosis_master.m4a</code><p>De master om te delen en af te spelen.</p></div>
+<div class="card"><code>intro_geonosis_master.wav</code><p>Volle kwaliteit, voor de geluidsinstallatie in de hal.</p></div>
+<div class="card"><code>intro_geonosis_ruw.mp3</code><p>De ruwe versie van de AI, om te vergelijken.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="reflectie"><div class="wrap">
+<h2>5. Reflectie: timing is alles</h2>
+<p class="lead">Geluid is het eerste deel van de ervaring dat spelers bewust meemaken. Het bepaalt of de briefingsluis voelt als het begin van een film of als een wachtkamer.</p>
+<div class="cols">
+<div class="card"><ul>
+<li><b>Timing.</b> De muziek moet eindigen als de deur opengaat. In de presentatie spelen we de intro af bij de render van de briefingkamer met de open deur.</li>
+<li><b>Eerst de compositie, dan de AI.</b> Omdat de compositie per seconde was uitgeschreven, konden we hem bijna letterlijk in de prompt zetten.</li>
+<li><b>Namen werken niet, beschrijvingen wel.</b> 'Star Wars' of 'John Williams' wordt geweigerd; de stijl beschrijven geeft wel een track, met een eigen melodie.</li></ul></div>
+<div class="card"><ul>
+<li><b>Een AI-track is niet af.</b> De ruwe versie was zachter en minder strak; na de mastering past hij bij een grote hal.</li>
+<li><b>Eén thema, twee teams.</b> De omslag van heldhaftig naar dreigend laat zien dat beide teams hun eigen ervaring krijgen.</li>
+<li><b>Volgende stap.</b> Een eigen versie per sluis: Jedi met het heldenthema voorop, Sith met het donkere thema, en het geluid van de schuifdeuren erbij.</li></ul></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Sounddesign-opdracht · Hal 7 Geonosis lasergame · muziek gemaakt met ElevenLabs Music v2.5 via Higgsfield.</div></footer>
+
+<script>
+{
+const DB=[-60,-60,-55.9,-52.3,-49.4,-47.1,-44.0,-42.3,-40.7,-40.8,-40.0,-40.2,-38.6,-38.0,-38.7,-39.5,-40.2,-39.6,-39.6,-39.8,-40.4,-41.6,-11.6,-13.2,-15.8,-17.4,-18.6,-19.7,-21.9,-21.6,-22.6,-21.1,-23.9,-23.1,-28.9,-37.3,-42.3,-45.8,-48.3,-51.4,-53.1,-54.1,-14.6,-13.0,-13.4,-13.5,-14.8,-15.7,-15.3,-13.7,-12.9,-14.0,-15.4,-15.0,-15.6,-16.3,-12.5,-12.6,-13.9,-15.3,-14.9,-15.2,-16.1,-12.3,-13.8,-14.6,-14.6,-16.3,-16.9,-15.6,-11.9,-13.0,-13.5,-15.1,-15.4,-15.1,-15.7,-12.2,-13.3,-14.4,-14.8,-16.3,-15.5,-14.3,-11.8,-13.6,-14.2,-14.9,-15.7,-16.0,-14.3,-12.1,-13.8,-14.2,-13.6,-13.7,-13.5,-12.4,-12.4,-12.3,-12.7,-13.3,-12.6,-13.7,-13.0,-13.2,-13.2,-14.9,-14.0,-14.5,-14.5,-12.3,-13.5,-13.4,-13.5,-14.3,-14.6,-14.4,-13.2,-13.1,-14.4,-14.2,-14.5,-13.7,-13.5,-11.9,-13.0,-13.7,-13.9,-13.5,-13.4,-14.2,-12.5,-13.7,-13.7,-13.7,-14.5,-13.6,-12.8,-12.1,-13.3,-13.9,-13.5,-13.0,-14.1,-13.5,-12.4,-13.3,-13.1,-14.1,-13.4,-13.2,-14.9,-19.5,-25.1,-28.2,-32.8,-36.8,-27.5,-12.0,-11.6,-13.4,-14.4,-14.0,-12.4,-12.8,-11.6,-13.0,-13.3,-13.2,-14.1,-12.8,-13.8,-12.0,-12.2,-13.8,-14.0,-14.0,-12.9,-13.4,-12.6,-12.7,-13.7,-13.4,-14.3,-13.4,-12.2,-11.7,-13.0,-14.4,-13.0,-13.4,-13.4,-12.6,-12.5,-12.6,-13.8,-13.5,-12.8,-13.3,-12.5,-12.4,-12.6,-13.9,-13.0,-13.3,-13.2,-12.1,-12.3,-12.6,-13.5,-13.1,-13.4,-12.9,-11.8,-13.0,-15.8,-18.3,-25.8,-29.5,-33.8,-38.3,-44.3,-45.9,-50.9,-56.0,-58.0,-60,-60,-60,-60];
+const DUR=115.04;
+const MOM=[[1,'stilte en wind','Stilte en wind'],[11,'koperstoot','Koperstoot'],[18,'adempauze','Adempauze'],[21,'vol orkest','Orkest valt in'],[77,'omslag','Omslag'],[80,'climax','Climax'],[108,'stilte','Stilte']];
+const COMP=[['0:00 – 0:10','Begin','Bijna stilte, woestijnwind, verre insectenklikken en vleugelgezoem','Zacht en breed, alsof je al buiten staat','Nieuwsgierig'],['0:10 – 0:20','Signatuur','Eén lage koperstoot met een taikoslag, dan een motief van drie noten op de hoorns','Ineens dichtbij en groot, met lange galm',"'Het begint'"],['0:20 – 0:45','Opbouw','Lage strijkers in een herhalend ritme, hartslag in de bas, tikkende snare, ver arenapubliek','Steeds iets harder en sneller','Spanning, aftellen'],['0:45 – 1:15','Thema','Volledig orkest: trompetten met het heldenthema, koor, grote trommels','Vol, hoog en open','Avontuur, moed <span class="tag j">Jedi</span>'],['1:15 – 1:35','Omslag','Hetzelfde thema in mineur op laag koper, metalige droidklanken','Donker en zwaar, tempo houdt in','Dreiging <span class="tag s">Sith</span>'],['1:35 – 1:55','Climax','Beide versies door elkaar, roffel op de snare, koor op zijn hoogst','Alles tegelijk, steeds harder','Op scherp'],['1:55 – 2:05','Einde','Eén laatste grote slag, dan stilte met alleen wind en galm','Abrupt, valt weg','De deur gaat open']];
+const INST=[['Onbekend, buiten','Woestijnwind, insectenklikken, vleugelgezoem','Plaatst je op de planeet voordat de muziek begint'],["Groots, 'het begint'",'Lage koperstoot, taiko, hoorns','Werkt als het logo bij het opstarten van een game'],['Spanning','Herhalende lage strijkers, hartslag in de bas, tikkende snare, publiek','Voelt als aftellen'],['Avontuur en moed <span class="tag j">Jedi</span>','Trompetten, koor, pauken','Helder koper in majeur klinkt heldhaftig'],['Dreiging <span class="tag s">Sith</span>','Trombones, tuba, fagot, metalig slagwerk','Laag koper in mineur klinkt donker en mechanisch'],['Climax','Alles samen, roffel, koor op vol volume','Maximale energie op het moment dat de deur opengaat']];
+const STEPS=[['1',"Prompt 1 met 'Star Wars' en 'John Williams', 30 s",'Geweigerd door de AI'],['2','Prompt 2, verfijnd, 125 s gevraagd','Track van 1:55 die de opbouw grotendeels volgt'],['3','Luidheid gemeten per halve seconde','De curve bovenaan: stoot op 0:11, orkest vanaf 0:21, omslag op 1:17, stilte vanaf 1:48'],['4','Mastering met een eigen script','Voller en ongeveer 3 dB luider, pieken netjes begrensd']];
+const tr=r=>'<tr>'+r.map((c,i)=>`<td${i===0&&r[0].includes(':')?' class="t"':''}>${c}</td>`).join('')+'</tr>';
+document.getElementById('comp').innerHTML=COMP.map(tr).join('');
+document.getElementById('inst').innerHTML=INST.map(tr).join('');
+document.getElementById('steps').innerHTML=STEPS.map(tr).join('');
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const aM=document.getElementById('aMaster'),aR=document.getElementById('aRuw');
+let cur=aM;
+const playBtn=document.getElementById('play'),ico=document.getElementById('ico'),time=document.getElementById('time');
+const setIcon=p=>{ico.innerHTML=p?'<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>':'<path d="M7 4l14 8-14 8z" fill="currentColor"/>';playBtn.setAttribute('aria-label',p?'Pauzeren':'Afspelen')};
+const tryPlay=()=>{const p=cur.play();if(p&&p.catch)p.catch(()=>{time.textContent='Klik nog eens op afspelen'})};
+playBtn.addEventListener('click',()=>{if(cur.paused)tryPlay();else cur.pause()});
+[aM,aR].forEach(a=>{a.addEventListener('play',()=>{if(a===cur)setIcon(true)});a.addEventListener('pause',()=>{if(a===cur)setIcon(false)});a.addEventListener('ended',()=>{if(a===cur)setIcon(false)});a.addEventListener('timeupdate',()=>{if(a===cur)tick()})});
+const choose=v=>{const nxt=v==='ruw'?aR:aM;if(nxt===cur)return;const t=cur.currentTime,was=!cur.paused;cur.pause();cur=nxt;try{cur.currentTime=Math.min(t,(cur.duration||DUR)-0.1)}catch(e){}document.getElementById('vMaster').setAttribute('aria-pressed',v!=='ruw');document.getElementById('vRuw').setAttribute('aria-pressed',v==='ruw');if(was)tryPlay();tick()};
+document.getElementById('vMaster').addEventListener('click',()=>choose('master'));
+document.getElementById('vRuw').addEventListener('click',()=>choose('ruw'));
+const seek=t=>{try{cur.currentTime=t}catch(e){}tick();if(cur.paused)tryPlay()};
+const chips=document.getElementById('chips');
+chips.innerHTML=MOM.map(m=>`<button class="chip" data-t="${m[0]}"><b>${fmt(m[0])}</b>${m[2]}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)seek(+b.dataset.t)});
+const fig=document.getElementById('fig'),svg=document.getElementById('curve');
+let W=0,H=0,P={l:16,r:16,t:58,b:34};
+const X=t=>P.l+t/DUR*(W-P.l-P.r),Y=d=>P.t+(1-(d+60)/52)*(H-P.t-P.b);
+const draw=()=>{W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;
+const pts=DB.map((d,i)=>[X(i*0.5+0.25),Y(Math.max(-60,Math.min(-8,d)))]);
+let line='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+const area=line+` L${X(DUR).toFixed(1)} ${H-P.b} L${X(0)} ${H-P.b} Z`;
+const ticks=[0,30,60,90].filter(t=>W>=520||t%60===0);
+const wide=W>=700;
+const show=['koperstoot','vol orkest','omslag','stilte'];
+const labels=MOM.filter(m=>show.includes(m[1])).map((m,i)=>{const x=X(m[0]);const anchor=x<70?'start':x>W-70?'end':'middle';const y=i%2?P.t-12:P.t-30;return `<line x1="${x}" x2="${x}" y1="${y+6}" y2="${H-P.b}" stroke="#bba99f" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="${x}" y="${y}" text-anchor="${anchor}">${m[1]}</text>`}).join('');
+svg.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a04a" stop-opacity=".85"/><stop offset="1" stop-color="#d9643a" stop-opacity=".15"/></linearGradient></defs>${labels}<path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#f4c27a" stroke-width="2"/>${ticks.map(t=>`<text x="${X(t)}" y="${H-10}" text-anchor="${t===0?'start':'middle'}" style="fill:#bba99f;font-weight:500">${fmt(t)}</text>`).join('')}<text x="${X(DUR)}" y="${H-10}" text-anchor="end" style="fill:#bba99f;font-weight:500">1:55</text><g id="ph"><line id="phl" x1="${P.l}" x2="${P.l}" y1="${P.t-6}" y2="${H-P.b}" stroke="#6aa6ff" stroke-width="2"/><circle id="phc" cx="${P.l}" cy="${H-P.b}" r="5" fill="#6aa6ff"/></g>`;tick()};
+const tick=()=>{const t=cur.currentTime||0;time.textContent=fmt(t)+' / '+fmt(cur.duration&&isFinite(cur.duration)?cur.duration:DUR);const l=document.getElementById('phl'),c=document.getElementById('phc');if(l){const x=X(Math.min(t,DUR));l.setAttribute('x1',x);l.setAttribute('x2',x);c.setAttribute('cx',x)}};
+fig.addEventListener('click',e=>{const r=fig.getBoundingClientRect();const t=(e.clientX-r.left-P.l)/(r.width-P.l-P.r)*DUR;seek(Math.max(0,Math.min(DUR-0.2,t)))});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const txt=document.getElementById(b.dataset.c).textContent;const done=()=>{b.textContent='Gekopieerd';setTimeout(()=>b.textContent='Kopiëren',1600)};try{navigator.clipboard.writeText(txt).then(done,()=>{b.textContent='Selecteer en kopieer'})}catch(e){b.textContent='Selecteer en kopieer'}}));
+}
+</script>
+</body>
+</html>
