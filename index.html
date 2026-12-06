@@ -408,6 +408,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    T('S3.3 Creative Pivots','Beroepsrol: brainstormpartner. Per pivot laten we het resultaat, de samenwerking en mijn eigen bijdrage zien. De eerste pivot is een podcast.'),
    {type:'embed',src:'pivot_1.html',cap:'',nocap:true,manual:true}
   ]}});
+  EPS.forEach(function(e){if(e.id===7){e.title='C1.3: Presentaties';e.sum='De productdemo van 2 december als deck en PDF, met de ontvangen feedback en onze verbetering.';e.status='Eerste versie';e.thumb='productdemo/thumb.jpg';e.slides=[
+   T('C1.3 Presentaties','Beroepsrol: projectmanager. Hier staat het presentatiemateriaal van onze productdemo van 2 december, als deck en als PDF, met de feedback van de opdrachtgevers en wat we daarmee doen.'),
+   {type:'embed',src:'productdemo/index.html',cap:'',nocap:true,manual:true},
+   {type:'embed',src:'productdemo/Productdemo_Star_Wars_Xperience.pdf',cap:'',nocap:true,manual:true},
+   {type:'embed',src:'feedback_4.html',cap:'',nocap:true,manual:true}
+  ]}});
+  EPS.forEach(function(e){if(e.id===4){e.title='PV3.3: Onderzoeksrapport';e.sum='Verwerking van de feedback van de opdrachtgevers op de productdemo.';e.slides=[
+   T('PV3.3 Onderzoeksrapport','Beroepsrol: creative technologist. We houden rekening met de wensen van de opdrachtgever. Hier staat de feedback op de productdemo en hoe we die verwerken.'),
+   {type:'embed',src:'feedback_4.html',cap:'',nocap:true,manual:true}
+  ]}});
   EPS.forEach(function(e){if(e.id===10){e.title='LV4.3: Smart Gen Clubs';e.sum='De Smart Gen Club formulieren, te beginnen met week 1: audiovisueel onderzoek.';e.status='Eerste versie';e.slides=[
    T('LV4.3 Smart Gen Clubs','Beroepsrol: mediamaker van de toekomst. Hier staan de Smart Gen Club formulieren, met mijn antwoorden. Week 1 ging over audiovisueel onderzoek en ethiek.'),
    {type:'embed',src:'sgc_wk1.html',cap:'',nocap:true,manual:true},
@@ -463,15 +473,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    T('Feedback','Tien feedbackpunten van docenten, elk op een eigen A4. Print of sla ze op als PDF.'),
    {type:'embed',src:'feedback_1.html',cap:'',nocap:true,manual:true},
    {type:'embed',src:'feedback_2.html',cap:'',nocap:true,manual:true},
-   {type:'embed',src:'feedback_3.html',cap:'',nocap:true,manual:true}
+   {type:'embed',src:'feedback_3.html',cap:'',nocap:true,manual:true},
+   {type:'embed',src:'feedback_4.html',cap:'',nocap:true,manual:true}
   ]});
   EPS.push({id:12,title:'Xperience',sum:'De RAI als grijs model. Klik op de Europahal of op Hal 5 en zie wat we daar tot nu toe gebouwd hebben.',status:'Eerste versie',thumb:'xp_tat_plein.jpg',slides:[
    T('Xperience','De RAI als grijs model, met per hal wat er tot nu toe is gebouwd. Klik op de Europahal voor Tatooine of op Hal 5 voor de podrace kartbaan. De andere hallen zijn nog niet uitgewerkt.'),
    {type:'embed',src:'xperience.html',cap:'',nocap:true,manual:true}
-  ]});
-  EPS.push({id:13,title:'Productdemo',sum:'De slides van onze productdemo in Star Wars stijl. Ook te downloaden als PDF en PowerPoint.',status:'2 december',thumb:'productdemo/thumb.jpg',slides:[
-   T('Productdemo','De presentatie van onze productdemo. Blader met de pijltjes. Onderaan het deck staan de downloads als PDF en PowerPoint.'),
-   {type:'embed',src:'productdemo/index.html',cap:'',nocap:true,manual:true}
   ]});
 
   var $=function(id){return document.getElementById(id)};
@@ -760,7 +767,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   /* routering */
   function route(){
     tok++;gTok++;stopLoop();stopVo();clearTimeout(menuTimer);
-    var h=location.hash.replace('#','')||'intro',m=/^aflevering-(\d+)$/.exec(h);
+    var h=location.hash.replace('#','')||'intro';if(h==='aflevering-13'){location.replace('#aflevering-7');return}var m=/^aflevering-(\d+)$/.exec(h);
     if(m&&EPS[+m[1]-1]){
       var ep=EPS[+m[1]-1],mu=ep.music||{id:MAIN,start:0,vol:18};
       setTrack(mu.id,mu.start,mu.vol);openEp(+m[1]-1);
