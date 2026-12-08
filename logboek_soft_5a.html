@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGBOEK SOFTSKILL WEEK 5</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#15151c;font-family:Muli,Mulish,"Helvetica Neue",Arial,sans-serif;color:#222}
+.sheet{width:min(100%,210mm);margin:0 auto;background:#fff;min-height:297mm;padding-bottom:10mm}
+.hd{background:#cf5282;color:#fff;padding:7mm 8mm;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd h1{margin:0;font-size:5.2mm;letter-spacing:.02em;line-height:1.2}
+.hd b{font-size:4mm;white-space:nowrap}
+.in{padding:5mm 8mm 0}
+.in p{margin:0 0 4mm;font-size:3.3mm;line-height:1.4;color:#444}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:#f3e2ea;text-align:left;font-size:2.9mm;padding:2mm;border:1px solid #d9b8c6}
+td{font-size:2.9mm;line-height:1.35;padding:2mm;border:1px solid #e3d3da;vertical-align:top;word-wrap:break-word}
+td span{color:#666}
+td.n{text-align:center;font-weight:700;color:#cf5282}
+tr.e td{color:#aaa;height:13mm}
+th:nth-child(1){width:6%}th:nth-child(2){width:17%}th:nth-child(3){width:22%}th:nth-child(4){width:25%}th:nth-child(5){width:30%}
+.pr{display:block;margin:0 auto 4mm;padding:2.2mm 5mm;background:#cf5282;color:#fff;border:0;border-radius:2mm;font:inherit;font-size:3.2mm;cursor:pointer}
+@media print{body{background:#fff}.sheet{width:210mm;min-height:0;padding-bottom:0}.pr{display:none}tr{break-inside:avoid}}
+
+h2{margin:5mm 0 1.5mm;font-size:3.6mm;color:#cf5282}
+.tx p{margin:0 0 2.6mm;font-size:3.3mm;line-height:1.5;color:#222}
+.tx b{color:#111}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.ph figure{margin:0}.ph img{width:100%;display:block;border:1px solid #ddd}
+.ph figcaption{font-size:2.8mm;color:#555;margin-top:1mm;line-height:1.3}
+@media(max-width:560px){.ph{grid-template-columns:1fr}}
+@media print{h2{break-after:avoid}.ph figure{break-inside:avoid}}
+
+.hd{padding:9mm 10mm}.hd h1{font-size:6.2mm;line-height:1.25}.hd b{font-size:4.4mm}
+.in{padding:6mm 10mm 0}
+.tx p{font-size:4mm;line-height:1.5;margin:0 0 3.2mm}
+h2{font-size:4.6mm;margin:6mm 0 2mm;color:#222}
+h3{font-size:4.2mm;margin:0 0 2.5mm;color:#cf5282}
+.ph figcaption{font-size:3mm}
+@media(max-width:560px){.hd h1{font-size:5mm}.tx p{font-size:3.7mm}h2{font-size:4.2mm}}
+</style><style>
+.tg{display:inline-block;font-size:2.7mm;font-weight:700;padding:.6mm 2.2mm;border-radius:2mm;margin-right:2mm;vertical-align:1px}
+.k{background:#cf5282;color:#fff}.i{background:#e8e8ee;color:#444}.n{border:1px solid #cf5282;color:#cf5282}
+.blok{margin:0 0 5mm;padding:0 0 4mm;border-bottom:1px solid #eadde3}
+.blok h2{margin:0 0 2mm}
+.row{display:flex;align-items:center;gap:3mm;margin:1.2mm 0;font-size:3mm}
+.row b{width:20mm;flex:none}
+.bar{height:6mm;background:#cf5282;border-radius:1mm;color:#fff;font-size:2.9mm;line-height:6mm;padding-left:2mm;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:1mm;flex:1}
+.dots i{width:3.4mm;height:3.4mm;border-radius:50%;background:#444;display:block}
+.cap{font-size:2.8mm;color:#666;margin:1mm 0 2mm;line-height:1.35}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0}
+.cards.two{grid-template-columns:1fr 1fr}
+.card{border:1px solid #e3d3da;border-radius:2mm;padding:3mm;font-size:3.1mm;line-height:1.4}
+.card b{display:block;color:#cf5282;font-size:3.5mm;margin-bottom:1mm}
+.wat{font-size:3.4mm;line-height:1.45;margin:2mm 0 0}
+.src{font-size:2.6mm;color:#777;line-height:1.35;margin:1mm 0}
+.ax{position:relative;height:16mm;margin:3mm 0 7mm}
+.ax .l{position:absolute;top:6mm;height:5mm;border-radius:1mm}
+.ax .m{position:absolute;top:0;font-size:2.7mm;color:#333;border-left:1px solid #333;padding-left:1mm;height:16mm;white-space:nowrap}
+.ax .t{position:absolute;top:12mm;font-size:2.6mm;color:#666}
+.ft{display:flex;gap:2mm;align-items:stretch;margin:2mm 0}
+.ft div{flex:1;border:1px solid #e3d3da;border-radius:2mm;padding:2.5mm;font-size:3mm;line-height:1.35}
+.ft div b{display:block;color:#cf5282;margin-bottom:1mm}
+.ft .ar{flex:none;width:5mm;border:0;padding:0;align-self:center;color:#cf5282;font-weight:700}
+@media(max-width:560px){.cards,.cards.two{grid-template-columns:1fr}.ft{flex-direction:column}.ft .ar{display:none}}
+.ph img{max-height:45mm;object-fit:cover}
+</style></head><body><div class="sheet"><div class="hd"><h1>LOGBOEK SOFTSKILL<br>WEEK 5</h1><b>LV1.3 · BLOK 6</b></div><div class="in tx"><button class="pr" onclick="window.print()">Print of sla op als PDF</button><h3>Wat mag en kan in de RAI: grootte en materiaal</h3>
+<p>Deze week heb ik opgezocht wat de RAI zelf vastlegt en wat de wet vraagt. Bij elk blok staat wat wij ermee doen, of dat het alleen informatie is.</p>
+<div class="blok"><h2>Hoe groot en hoeveel mensen</h2>
+<div class="row"><b>Hal 1</b><div class="bar" style="width:100%">15.000 m²</div></div>
+<div class="row"><b>Hal 5</b><div class="bar" style="width:76%">11.395 m²</div></div>
+<div class="row"><b>Hal 1</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="row"><b>Hal 5</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<p class="cap">Elk bolletje is 100 mensen. Dat is een indicatie: het Bouwbesluit rekent bij een vergunningaanvraag voor een gewone bijeenkomstfunctie met 1 persoon per 8 m². Onze hal staat vol gebouwen en looppaden, dus in het echt kunnen het er minder zijn.</p>
+<p class="wat"><span class="tg i">Informatie</span>De RAI en de brandweer bepalen het echte aantal. Wij gebruiken de indicatie als aanname en zeggen dat erbij.</p></div>
+<div class="blok"><h2>Waar het decor aan moet voldoen</h2>
+<div class="cards"><div class="card"><b>Klasse 1 of 2</b>Wanden, decor, rekwisieten, doek en plafondmateriaal moeten brandveilig zijn volgens NEN 6065.</div>
+<div class="card"><b>Impregneren kan</b>Behalve bij plastic folie, rubber en 100% synthetische stof. Dan moet het materiaal zelf al goed zijn.</div>
+<div class="card"><b>Doek boven je hoofd</b>Bij een sprinklersysteem mag je maximaal 30% van de oppervlakte afdekken, tenzij het plafond sprinklercompatibel is.</div></div>
+<div class="ph" style="grid-template-columns:1fr"><figure><img src="img/log/w5_start.jpg" alt="De ingangsstraat in de game met doekdaken."><figcaption>In onze game hangen doekdaken boven de straat. In het echt moet dat doek brandveilig zijn.</figcaption></figure></div>
+<p class="wat"><span class="tg i">Informatie</span>Wij nemen dit mee als eis voor de propbouwers. Of onze doekdaken te veel van de sprinklers afdekken weet ik niet en moet de RAI beoordelen.</p></div>
+<p class="src">Bronnen: rai.nl/en/regulations-terms-and-conditions/fire-service-regulations (art. 4, 5 en 6), RAI plan brochure (oppervlakte hallen), Bouwbesluit tabel minimale bezetting bijeenkomstfunctie.</p></div></div></body></html>
