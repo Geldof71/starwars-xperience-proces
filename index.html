@@ -101,17 +101,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 /* speler */
 
-.pdfv{scroll-margin-top:70px;width:min(1180px,100% - 24px);margin:0 auto 70px;border-top:1px solid var(--line);padding-top:26px}
-.pdfv h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:26px;color:var(--gold);margin:0 0 4px}
-.pdfv p{margin:0 0 16px;color:var(--sand);font-size:15px}
-.pdfv .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pdfv{scroll-margin-top:52px;width:min(1180px,100% - 24px);margin:0 auto 70px;border-top:1px solid var(--line);padding-top:12px}
+.pdfv h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:22px;color:var(--gold);margin:0 0 2px}
+.pdfv p{margin:0 0 8px;color:var(--sand);font-size:14px}
+.pdfv .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .pdfv .bar button,.pdfv .bar a{font-family:var(--body);font-size:15px;background:#000c;color:var(--text);border:1px solid var(--line);padding:8px 16px;cursor:pointer;text-decoration:none}
 .pdfv .bar button:hover,.pdfv .bar a:hover{border-color:var(--gold);color:var(--gold)}
 .pdfv .bar button:disabled{opacity:.35;cursor:default}
 .pdfv .bar a.dl{background:var(--gold);color:#120f00;border-color:var(--gold);font-weight:700}
 .pdfv .bar .pg{min-width:90px;text-align:center;color:var(--text)}
-.pdfv .pgwrap{background:#15151c;border:1px solid var(--line);padding:18px;display:flex;justify-content:center}
-.pdfv .pgwrap img{display:block;width:min(100%,780px);height:auto;background:#fff}
+
+.pdfv .pgwrap{background:#15151c;border:1px solid var(--line);padding:12px;height:calc(100vh - 215px);min-height:360px;overflow:auto;display:flex}
+.pdfv .pgwrap img{display:block;margin:auto;flex:none;background:#fff;box-shadow:0 0 0 1px #0006}
 .player{width:min(1180px,100% - 24px);margin:18px auto 60px}
 .ph{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:10px}
 .ph .nr{font-family:var(--head);letter-spacing:.16em;color:var(--sand);text-transform:uppercase}
@@ -290,8 +291,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <div class="pdfv" id="pdfv" tabindex="-1" hidden>
   <h3>PDF van deze aflevering</h3>
   <p id="pdfv-sub"></p>
-  <div class="bar"><button type="button" id="pv-prev" aria-label="Vorige pagina">&#9664; Vorige</button><span class="pg" id="pv-pg" aria-live="polite"></span><button type="button" id="pv-next" aria-label="Volgende pagina">Volgende &#9654;</button><span style="flex:1"></span><a class="dl" id="pv-dl" download>Download PDF</a></div>
-  <div class="pgwrap"><img id="pv-img" alt=""></div>
+  <div class="bar"><button type="button" id="pv-prev" aria-label="Vorige pagina">&#9664; Vorige</button><span class="pg" id="pv-pg" aria-live="polite"></span><button type="button" id="pv-next" aria-label="Volgende pagina">Volgende &#9654;</button><button type="button" id="pv-zo" aria-label="Uitzoomen">&minus;</button><button type="button" id="pv-fit" aria-label="Past op scherm">Past</button><button type="button" id="pv-zi" aria-label="Inzoomen">+</button><span style="flex:1"></span><a class="dl" id="pv-dl" download>Download PDF</a></div>
+  <div class="pgwrap" id="pv-wrap"><img id="pv-img" alt=""></div>
 </div>
 </section>
 
@@ -728,18 +729,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     }
   }
 
-  var PDFS={9:{f:'pdf/Aflevering_9_LV1.3_POP.pdf',n:17,p:'pdf/e9-',z:2,t:'Eerst het POP van hardskill en softskill, daarna het logboek per week. Dit is de PDF die ik inlever.'},
-            10:{f:'pdf/Aflevering_10_LV4.3_Smart_Gen_Clubs.pdf',n:2,p:'pdf/e10-',z:1,t:'De Smart Gen Club formulieren van deze aflevering. Dit is de PDF die ik inlever.'},
-            11:{f:'pdf/Aflevering_11_Feedback.pdf',n:4,p:'pdf/e11-',z:1,t:'De feedbackpunten van deze aflevering, elk op een eigen A4. Dit is de PDF die ik inlever.'}};
+  var PDFS={"1": {"f": "pdf/Aflevering_1_MH1.3_De_missie_de_RAI.pdf", "n": 7, "p": "pdf/e1-", "z": 1}, "2": {"f": "pdf/Aflevering_2_MH2.3_Toekomstverkenningen.pdf", "n": 23, "p": "pdf/e2-", "z": 2}, "3": {"f": "pdf/Aflevering_3_PV2.3_SMP_Filmfestival.pdf", "n": 1, "p": "pdf/e3-", "z": 1}, "4": {"f": "pdf/Aflevering_4_PV3.3_Onderzoeksrapport.pdf", "n": 2, "p": "pdf/e4-", "z": 1}, "5": {"f": "pdf/Aflevering_5_S3.3_Creative_Pivots.pdf", "n": 4, "p": "pdf/e5-", "z": 1}, "6": {"f": "pdf/Aflevering_6_S4.3_Samenwerkingsdocumentatie.pdf", "n": 1, "p": "pdf/e6-", "z": 1}, "7": {"f": "pdf/Aflevering_7_C1.3_Presentaties.pdf", "n": 19, "p": "pdf/e7-", "z": 2}, "8": {"f": "pdf/Aflevering_8_C4.3_10_pager.pdf", "n": 1, "p": "pdf/e8-", "z": 1}, "9": {"f": "pdf/Aflevering_9_LV1.3_POP.pdf", "n": 17, "p": "pdf/e9-", "z": 2}, "10": {"f": "pdf/Aflevering_10_LV4.3_Smart_Gen_Clubs.pdf", "n": 2, "p": "pdf/e10-", "z": 1}, "11": {"f": "pdf/Aflevering_11_Feedback.pdf", "n": 4, "p": "pdf/e11-", "z": 1}, "12": {"f": "pdf/Aflevering_12_Xperience.pdf", "n": 1, "p": "pdf/e12-", "z": 1}};
+  PDFS[9].t='Eerst het POP van hardskill en softskill, daarna het logboek per week. Dit is de PDF die ik inlever.';PDFS[10].t='De Smart Gen Club formulieren van deze aflevering. Dit is de PDF die ik inlever.';PDFS[11].t='De feedbackpunten van deze aflevering, elk op een eigen A4. Dit is de PDF die ik inlever.';
   var pv={d:null,i:1};
   function pvShow(i){var d=pv.d;if(!d)return;pv.i=Math.max(1,Math.min(d.n,i));var k=String(pv.i);while(k.length<d.z)k='0'+k;
-    $('pv-img').src=d.p+k+'.jpg';$('pv-img').alt='Pagina '+pv.i+' van '+d.n;$('pv-pg').textContent='Pagina '+pv.i+' van '+d.n;
+    $('pv-img').src=d.p+k+'.jpg';pvFit();$('pv-wrap').scrollTop=0;$('pv-wrap').scrollLeft=0;$('pv-img').alt='Pagina '+pv.i+' van '+d.n;$('pv-pg').textContent='Pagina '+pv.i+' van '+d.n;
     $('pv-prev').disabled=pv.i<=1;$('pv-next').disabled=pv.i>=d.n;
     var nx=pv.i+1;if(nx<=d.n){var q=String(nx);while(q.length<d.z)q='0'+q;(new Image()).src=d.p+q+'.jpg'}}
   function pvOpen(id){var d=PDFS[id];pv.d=d||null;$('pdfv').hidden=!d;if(!d)return;
-    $('pdfv-sub').textContent=d.t;$('pv-dl').href=d.f;pvShow(1)}
+    pz=1;$('pdfv-sub').textContent=(d.t||'Alle onderdelen van deze aflevering op A4. Dit is de PDF die ik inlever.');$('pv-dl').href=d.f;pvShow(1)}
+  var pz=1;
+  function pvFit(){var w=$('pv-wrap'),h=w.clientHeight-24,wd=w.clientWidth-24,hh=Math.min(h,wd*1.4142);var im=$('pv-img');im.style.height=Math.round(hh*pz)+'px';im.style.width=Math.round(hh*pz/1.4142)+'px'}
+  function pvZoom(f){pz=f===0?1:Math.max(1,Math.min(3,pz*f));pvFit()}
+  $('pv-zi').onclick=function(){pvZoom(1.25)};$('pv-zo').onclick=function(){pvZoom(.8)};$('pv-fit').onclick=function(){pvZoom(0)};
+  window.addEventListener('resize',function(){if(!$('pdfv').hidden)pvFit()});
   $('pv-prev').onclick=function(){pvShow(pv.i-1)};$('pv-next').onclick=function(){pvShow(pv.i+1)};
-  $('pdfv').addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'){pvShow(pv.i-1);ev.preventDefault();ev.stopPropagation()}else if(ev.key==='ArrowRight'){pvShow(pv.i+1);ev.preventDefault();ev.stopPropagation()}});
+  $('pdfv').addEventListener('keydown',function(ev){if(ev.key==='+'||ev.key==='='){pvZoom(1.25);ev.preventDefault();ev.stopPropagation()}else if(ev.key==='-'){pvZoom(.8);ev.preventDefault();ev.stopPropagation()}else if(ev.key==='ArrowLeft'){pvShow(pv.i-1);ev.preventDefault();ev.stopPropagation()}else if(ev.key==='ArrowRight'){pvShow(pv.i+1);ev.preventDefault();ev.stopPropagation()}});
   function openEp(idx){
     var e=EPS[idx];cur.ep=idx;paused=false;
     $('p-nr').textContent='Aflevering '+e.id;$('p-title').textContent=e.title;
