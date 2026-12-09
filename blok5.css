@@ -1,0 +1,7 @@
+/* Kop in de stijl van de Blok 5 documenten: paarse balk, titel links, leerdoelcode onderstreept rechtsboven, BLOK 6 eronder */
+.sheet .hd{background:#6b1b7b;color:#fff;height:40mm;padding:0 8mm;display:flex;justify-content:space-between;align-items:center;gap:8mm}
+.sheet .hd h1{margin:0;font-size:8.6mm;line-height:1.12;font-weight:800;letter-spacing:0;text-transform:uppercase;font-family:Muli,Mulish,"Helvetica Neue",Arial,sans-serif}
+.sheet .hd .r{display:flex;flex-direction:column;justify-content:space-between;align-self:center;height:22mm;text-align:right;font-weight:800;font-size:5mm;white-space:nowrap;font-family:Muli,Mulish,"Helvetica Neue",Arial,sans-serif}
+.sheet .hd .r u{text-decoration:underline}
+.sheet h2,.sheet h3{color:#222!important}
+@media(max-width:560px){.sheet .hd{height:auto;min-height:26mm;padding:5mm 6mm}.sheet .hd h1{font-size:5.4mm}.sheet .hd .r{height:auto;gap:3mm;font-size:3.6mm}}
