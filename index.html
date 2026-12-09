@@ -501,6 +501,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     I('info_l07.png','Infographic: wie doet mee, besluitvormers, changemakers en stakeholders',16),
     {type:'embed',src:'worldbuilding_podrace.html',cap:'',nocap:true,manual:true}
   ]}});
+  EPS.forEach(function(e){if(e.id===2){var HIDE=['collage_fase1.jpg','collage_fase23_a.jpg','collage_fase23_b.jpg','collage_fase4.jpg','collage_fase5.jpg','podrace_ai14_imperial.jpg','podrace_ai17_kartconcept.jpg','podrace_ai17_impbar.jpg','podrace_blender_finish.jpg','podrace_blender_podium.jpg','podrace_blender_uitgang.jpg','podrace_ai16_poort.jpg','plein_poort_hal5.jpg','podrace_ai16_finish.jpg','collage_schermen.jpg','podrace_scherm_1_canyon.jpg','info_l02.png','info_l03.png','info_l04.png','info_l07.png'];e.all=e.slides.slice();e.slides=e.slides.filter(function(sl){return !(sl.type==='img'&&HIDE.indexOf(sl.src)>-1)})}});
   EPS.push({id:11,title:'Feedback',sum:'Tien feedbackpunten van docenten, elk op een eigen A4: de vraag, wat we hoorden en wat we ermee deden.',status:'In opbouw',thumb:null,slides:[
    T('Feedback','Tien feedbackpunten van docenten, elk op een eigen A4. Print of sla ze op als PDF.'),
    {type:'embed',src:'feedback_1.html',cap:'',nocap:true,manual:true},
@@ -624,13 +625,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   function level(){if(!voAn)return;voAn.getByteTimeDomainData(voBuf);var m=0;for(var i=0;i<voBuf.length;i++){var d=Math.abs(voBuf[i]-128);if(d>m)m=d}voAv.style.setProperty('--lvl',Math.min(1,m/55).toFixed(2));voRaf=requestAnimationFrame(level)}
   function setupAn(){if(voAn)return;try{if(!ac||ac.state!=='running')return;var src=ac.createMediaElementSource(voEl);voAn=ac.createAnalyser();voAn.fftSize=256;voBuf=new Uint8Array(voAn.fftSize);src.connect(voAn);voAn.connect(ac.destination)}catch(e){voAn=null}}
   function duck(on){duckOn=on;stepUp=.006;stepDn=.012}
-  function hideSub(){r2hide();voBox.hidden=true;stage.classList.remove('talk');voAv.classList.remove('pulse');voAv.style.setProperty('--lvl',0);cancelAnimationFrame(voRaf)}
+  function hideSub(){voEl.ontimeupdate=null;r2hide();voBox.hidden=true;stage.classList.remove('talk');voAv.classList.remove('pulse');voAv.style.setProperty('--lvl',0);cancelAnimationFrame(voRaf)}
+  function subChunks(t){var ss=t.split(/(?<=[.!?])\s+/),out=[],cur='';ss.forEach(function(x){if(cur&&(cur+' '+x).length>130){out.push(cur);cur=x}else cur=cur?cur+' '+x:x});if(cur)out.push(cur);return out}
   function nextVo(){
     if(!voQ.length){hideSub();duck(false);return}
     var id=voQ.shift();curVo=id;r2hide();voEl.src='muziek/vo_'+id+'.mp3';
     ensureAC();setupAn();
     var pr=voEl.play();
-    voTxt.textContent=VO[id];voBox.hidden=false;stage.classList.add('talk');duck(true);
+    voEl.ontimeupdate=null;var ch=subChunks(VO[id]);voTxt.textContent=ch[0];
+    if(ch.length>1){var tot=ch.join('').length;voEl.ontimeupdate=function(){var d=voEl.duration;if(!isFinite(d)||d<=0)return;var p=voEl.currentTime/d,acc=0,k=0;for(;k<ch.length-1;k++){acc+=ch[k].length/tot;if(p<acc)break}if(voTxt.textContent!==ch[k])voTxt.textContent=ch[k]}}
+    voBox.hidden=false;stage.classList.add('talk');duck(true);
     cancelAnimationFrame(voRaf);
     if(voAn){voAv.classList.remove('pulse');voRaf=requestAnimationFrame(level)}else voAv.classList.add('pulse');
     if(pr&&pr.catch)pr.catch(function(){hideSub();duck(false)});
@@ -730,7 +734,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   }
 
   var PDFS={"1": {"f": "pdf/Aflevering_1_MH1.3_De_missie_de_RAI.pdf", "n": 7, "p": "pdf/e1-", "z": 1}, "2": {"f": "pdf/Aflevering_2_MH2.3_Toekomstverkenningen.pdf", "n": 23, "p": "pdf/e2-", "z": 2}, "3": {"f": "pdf/Aflevering_3_PV2.3_SMP_Filmfestival.pdf", "n": 1, "p": "pdf/e3-", "z": 1}, "4": {"f": "pdf/Aflevering_4_PV3.3_Onderzoeksrapport.pdf", "n": 2, "p": "pdf/e4-", "z": 1}, "5": {"f": "pdf/Aflevering_5_S3.3_Creative_Pivots.pdf", "n": 4, "p": "pdf/e5-", "z": 1}, "6": {"f": "pdf/Aflevering_6_S4.3_Samenwerkingsdocumentatie.pdf", "n": 1, "p": "pdf/e6-", "z": 1}, "7": {"f": "pdf/Aflevering_7_C1.3_Presentaties.pdf", "n": 19, "p": "pdf/e7-", "z": 2}, "8": {"f": "pdf/Aflevering_8_C4.3_10_pager.pdf", "n": 1, "p": "pdf/e8-", "z": 1}, "9": {"f": "pdf/Aflevering_9_LV1.3_POP.pdf", "n": 17, "p": "pdf/e9-", "z": 2}, "10": {"f": "pdf/Aflevering_10_LV4.3_Smart_Gen_Clubs.pdf", "n": 2, "p": "pdf/e10-", "z": 1}, "11": {"f": "pdf/Aflevering_11_Feedback.pdf", "n": 4, "p": "pdf/e11-", "z": 1}, "12": {"f": "pdf/Aflevering_12_Xperience.pdf", "n": 1, "p": "pdf/e12-", "z": 1}};
-  PDFS[9].t='Eerst het POP van hardskill en softskill, daarna het logboek per week. Dit is de PDF die ik inlever.';PDFS[10].t='De Smart Gen Club formulieren van deze aflevering. Dit is de PDF die ik inlever.';PDFS[11].t='De feedbackpunten van deze aflevering, elk op een eigen A4. Dit is de PDF die ik inlever.';
+  PDFS[9].t='Eerst het POP van hardskill en softskill, daarna het logboek per week. Dit is de PDF die ik inlever.';PDFS[10].t='De Smart Gen Club formulieren van deze aflevering. Dit is de PDF die ik inlever.';PDFS[2].t='Alle beelden en infographics van deze aflevering, ook de onderdelen die niet in de slideshow staan. Dit is de PDF die ik inlever.';PDFS[11].t='De feedbackpunten van deze aflevering, elk op een eigen A4. Dit is de PDF die ik inlever.';
   var pv={d:null,i:1};
   function pvShow(i){var d=pv.d;if(!d)return;pv.i=Math.max(1,Math.min(d.n,i));var k=String(pv.i);while(k.length<d.z)k='0'+k;
     $('pv-img').src=d.p+k+'.jpg';pvFit();$('pv-wrap').scrollTop=0;$('pv-wrap').scrollLeft=0;$('pv-img').alt='Pagina '+pv.i+' van '+d.n;$('pv-pg').textContent='Pagina '+pv.i+' van '+d.n;
