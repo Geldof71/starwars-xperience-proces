@@ -216,7 +216,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <p>Dit is een <strong>schoolproject</strong> van studenten van de Hogeschool van Amsterdam (SMP, blok 6 Generative Video). Het is niet commercieel en niemand verdient hier iets aan.</p>
     <ul>
       <li>Star Wars en alles wat daarbij hoort is van Lucasfilm en Disney. Wij zijn daar niet aan verbonden en niet door hen goedgekeurd.</li>
-      <li>De beelden zijn eigen Blender renders. Een deel is daarna met AI bewerkt, dat staat er steeds bij.</li>
+      <li>De beelden zijn eigen renders uit Blender en Unreal. Een deel is daarna met AI bewerkt, dat staat er steeds bij.</li>
       <li>Voor de 3D modellen van anderen staan de makers bij de credits.</li>
       <li>Deze pagina is bedoeld om het proces te laten zien en niet om te delen of door te plaatsen.</li>
     </ul>
@@ -324,6 +324,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <li>Mos Housse Tower, Mos colonnes stairs en Mos Eisley Bat1 Map, michael50, CC BY 4.0</li>
         <li>GNK Droid, Alana G, CC BY 4.0</li>
         <li>R5-J2 Imperial Astromech Droid, Hunter Wiltse, CC BY 4.0</li>
+        <li>Master Yoda, blazer003, Blendswap, CC BY 3.0, gewaad en houding aangepast</li>
+        <li>Darth Sidious, Richi_n12, CC BY 4.0, houding aangepast</li>
         <li>C-3PO en R2-D2 modellen via Blendswap, alleen voor niet commercieel gebruik</li>
       </ul>
       <p>Star Wars is een handelsmerk van Lucasfilm Ltd. Alleen voor onderwijsdoeleinden.</p>
@@ -520,8 +522,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    {type:'embed',src:'feedback_3.html',cap:'',nocap:true,manual:true},
    {type:'embed',src:'feedback_4.html',cap:'',nocap:true,manual:true}
   ]});
-  EPS.push({id:12,title:'Xperience',sum:'De RAI als grijs model. Klik op de Europahal of op Hal 5 en zie wat we daar tot nu toe gebouwd hebben.',status:'Eerste versie',thumb:'xp_tat_plein.jpg',slides:[
-   T('Xperience','De RAI als grijs model, met per hal wat er tot nu toe is gebouwd. Klik op de Europahal voor Tatooine of op Hal 5 voor de podrace kartbaan. De andere hallen zijn nog niet uitgewerkt.'),
+  EPS.push({id:12,title:'Xperience',sum:'Een rondleiding door drie hallen, de film van de keuzezaal en de RAI als model waarin je per hal ziet wat we gebouwd hebben.',status:'Nieuwe films',thumb:'xp/h1_boven.jpg',slides:[
+   T('Xperience','Wat er nu staat van de Star Wars Xperience: een rondleiding door drie hallen, de film van de keuzezaal, en daarna de RAI als model om zelf doorheen te klikken.'),
+   T('De rondleiding','Tatooine in de Europahal, de podracebaan in Hal 5 en het klimmen in Dagobah in Hal 4. Gerenderd in Unreal, 2 minuten.'),
+   {type:'video',src:'xp/rondleiding.mp4',poster:'xp/h1_boven.jpg',label:'Rondleiding door drie hallen',manual:true},
+   T('De keuzezaal','De eerste kamer van de keuze tussen light side en dark side. Yoda en Sidious praten om de beurt. Engels gesproken, 2 minuten.'),
+   {type:'video',src:'xp/keuzezaal.mp4',poster:'xp/kz_yoda.jpg',label:'De keuzezaal met Yoda en Sidious',manual:true},
    {type:'embed',src:'xperience.html',cap:'',nocap:true,manual:true}
   ]});
 
@@ -609,7 +615,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       var yf=d.firstChild;yf.addEventListener('load',function(){try{yf.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');yf.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*')}catch(e){}});
     }
     else if(s.type==='video'){
-      d.innerHTML='<video playsinline preload="auto" controls controlsList="nodownload" aria-label="Tatooine in de Europahal, korte film"></video>';
+      d.innerHTML='<video playsinline preload="auto" controls controlsList="nodownload" aria-label="'+(s.label||'Tatooine in de Europahal, korte film')+'"></video>';
       var vd=d.firstChild;vd.poster=s.poster||'';vd.src=s.src;
       vd.addEventListener('ended',function(){if(auto)next()});
     }

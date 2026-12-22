@@ -49,6 +49,8 @@
   .bb i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
   #info{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;bottom:12px;width:min(430px,calc(100% - 24px));background:#fffffff2;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 36px rgba(20,30,40,.22);overflow:auto;display:none;z-index:5}
   #info.on{display:block}
+  #info.film{left:12px;width:auto;max-width:1040px;margin:0 auto;bottom:auto;max-height:calc(100% - 24px)}
+  #info.film video{max-height:68vh}
   #info .hd{padding:16px 18px 10px;border-top:6px solid var(--hot,#888);border-radius:12px 12px 0 0}
   #info .tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--hot,#888);border-radius:999px;padding:2px 10px;margin-bottom:6px}
   #info h2{font-size:23px;line-height:1.15;margin:0 0 4px;font-weight:700}
@@ -76,7 +78,7 @@
   #info .acts .go{background:var(--hot,#888);color:#fff;border-color:var(--hot,#888)}
   #info .x{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border-radius:999px;font-size:18px;line-height:1;background:#fff}
   @media (max-width:640px){
-    #info{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:68%}
+    #info,#info.film{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:68%}
     #hint{bottom:calc(172px + env(safe-area-inset-bottom,0px));font-size:12px}
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -98,6 +100,11 @@
       <h2>Uitgewerkt</h2>
       <p class="help" style="margin-bottom:8px">Klik op een hal in het model, of kies hier.</p>
       <div class="row" id="builtbtns"></div>
+    </div>
+
+    <div class="sect">
+      <h2>Films</h2>
+      <div class="row" id="filmbtns"></div>
     </div>
 
     <div class="sect">
@@ -127,7 +134,7 @@
   </div>
 </aside>
 <div id="where">Overzicht</div>
-<div id="hint">Klik op de Europahal of op Hal 5</div>
+<div id="hint">Klik op een gekleurde hal</div>
 <section id="info" role="dialog" aria-modal="false" aria-labelledby="iTitle" tabindex="-1">
   <button class="x" id="iClose" aria-label="Sluiten">×</button>
   <div class="hd"><span class="tag" id="iTag"></span><h2 id="iTitle"></h2><p class="where2" id="iWhere"></p></div>
@@ -648,16 +655,30 @@ const BUILT = {
   h1:{ hall:['h1'], color:'#c98a2e', label:'Tatooine', title:'Plein van Tatooine', where:'Hal 1, de Europahal, 15.000 m², nokhoogte 16,5 m', walk:[352,232,-Math.PI/2], tag:'Uitgewerkt',
     lead:'De Europahal omgebouwd tot Tatooine in prequel stijl: straten met huisjes, een markt, een cantina en een fontein, onder het echte dak van de hal. Dit is het deel dat we als eerste volledig hebben uitgewerkt.',
     imgs:[
+      {s:'xp/h1_boven.jpg',c:'<b>Unreal.</b> Het plein van boven, met bezoekers erbij.'},
+      {s:'xp/h1_poort.jpg',c:'<b>Unreal.</b> Je loopt door de poort naar binnen.'},
+      {s:'xp/h1_cantina.jpg',c:'<b>Unreal.</b> De ingang van de cantina.'},
+      {s:'xp/h1_droids.jpg',c:'<b>Unreal.</b> De droids bij de fontein.'},
+      {s:'xp/h1_straat.jpg',c:'<b>Unreal.</b> De straat met de marktkramen.'},
+      {s:'xp/h1_restaurant.jpg',c:'<b>Unreal.</b> Het restaurant.'},
       {s:'xp_tat_boven.jpg',c:'<b>Blender render.</b> De hele hal van boven, het dak blijft zichtbaar.'},
       {s:'xp_tat_cantina.jpg',c:'<b>Blender render.</b> Het plein op ooghoogte, met de cantina en de fontein.'},
       {s:'xp_tat_poort.jpg',c:'<b>Blender render.</b> Onder het balkon bij de poort.'},
       {s:'xp_tat_markt.jpg',c:'<b>AI beeld</b> op basis van de Blender render. De markt.'},
       {s:'xp_tat_plein.jpg',c:'<b>AI beeld</b> op basis van de Blender render. Het plein van boven.'}],
-    video:{s:'xp_tatooine_film.mp4',p:'xp_tat_poster.jpg',c:'Korte film van het plein, gemaakt met AI beelden op basis van de Blender renders.'},
+    videos:[
+      {s:'xp/rondleiding.mp4#t=10.5,49',p:'xp/h1_poort.jpg',c:'Hal 1 in de rondleiding, gerenderd in Unreal.'},
+      {s:'xp_tatooine_film.mp4',p:'xp_tat_poster.jpg',c:'Eerdere versie: korte film van het plein, gemaakt met AI beelden op basis van de Blender renders.'}],
     facts:['De hal is als vaste basis nagebouwd in Blender vanuit het grijze model hier.','Het dak van de Europahal blijft in alle beelden zichtbaar, want het kan er in het echt niet af.','De beelden zijn bedoeld om de opdrachtgevers te laten zien hoe de hal kan worden.']},
   h5:{ hall:['h5a','h5b'], color:'#c2502a', label:'Podrace', title:'De podrace kartbaan', where:'Hal 5, ongeveer 11.400 m²', walk:[442,200,-Math.PI/2], tag:'Uitgewerkt als concept',
     lead:'Echt karten op een echte baan in de hal, tegen andere racers, in Tatooine stijl zoals de podrace uit The Phantom Menace. Verhuurkarts worden omgebouwd tot podracers en schermen langs de baan laten Tatooine voorbijvliegen.',
     imgs:[
+      {s:'xp/h5_race.jpg',c:'<b>Unreal.</b> Meerijden achter de karts.'},
+      {s:'xp/h5_start.jpg',c:'<b>Unreal.</b> De start van de race.'},
+      {s:'xp/h5_karts.jpg',c:'<b>Unreal.</b> De karts op de baan.'},
+      {s:'xp/h5_baan.jpg',c:'<b>Unreal.</b> De baan met de brug.'},
+      {s:'xp/h5_pits.jpg',c:'<b>Unreal.</b> De pits.'},
+      {s:'xp/h5_horeca.jpg',c:'<b>Unreal.</b> De Imperial horeca.'},
       {s:'podrace_ai16_poort.jpg',c:'<b>AI concept.</b> De poort naar Hal 5.'},
       {s:'collage_fase5.jpg',c:'<b>AI concepten.</b> Startgrid, kleedkamer en pitcrew in dezelfde stijl.'},
       {s:'podrace_ai17_kartconcept.jpg',c:'<b>AI concept.</b> Van verhuurkart naar podracer.'},
@@ -667,9 +688,35 @@ const BUILT = {
       {s:'podrace_blender_uitgang.jpg',c:'<b>Blender render.</b> De uitgangsboog.'},
       {s:'podrace_ai16_finish.jpg',c:'<b>AI concept.</b> De finish en de uitgang.'},
       {s:'podrace_ai17_impbar.jpg',c:'<b>AI concept.</b> De Imperial bar waar je na de race uitkomt.'}],
-    video:{s:'podrace_film.mp4',p:'podrace_blender_finish.jpg',c:'De podracefilm, rustig langs de beelden van de kartbaan.'},
-    facts:['Een baan van ongeveer 300 m met hoogteverschil, voor 10 tot 12 omgebouwde verhuurkarts.','Een heat duurt 10 minuten met 3 minuten wissel. Dat geeft ongeveer 40 gasten per uur bij 10 karts en 48 bij 12.','Route van de gast: plein van Tatooine, poort, kleedkamer, startgrid, baan met schermen, pitcrew, finish en de Imperial horeca.','Eerste kostenindicatie: 130.000 tot 410.000 dollar voor karts, baan en LED wand. Propbouw, zaalhuur, stroom, personeel en verzekering zitten er niet in. Dit is een schatting, geen offerte.','Nog niet bevestigd: of een kartbaanbouwer het hoogteverschil haalbaar vindt, en hoe de rechten voor de schermbeelden liggen.']}
+    videos:[
+      {s:'xp/rondleiding.mp4#t=49.4,82.8',p:'xp/h5_start.jpg',c:'Hal 5 in de rondleiding, gerenderd in Unreal.'},
+      {s:'podrace_film.mp4',p:'podrace_blender_finish.jpg',c:'Eerdere versie: de podracefilm, rustig langs de beelden van de kartbaan.'}],
+    facts:['Een baan van ongeveer 300 m met hoogteverschil, voor 10 tot 12 omgebouwde verhuurkarts.','Een heat duurt 10 minuten met 3 minuten wissel. Dat geeft ongeveer 40 gasten per uur bij 10 karts en 48 bij 12.','Route van de gast: plein van Tatooine, poort, kleedkamer, startgrid, baan met schermen, pitcrew, finish en de Imperial horeca.','Eerste kostenindicatie: 130.000 tot 410.000 dollar voor karts, baan en LED wand. Propbouw, zaalhuur, stroom, personeel en verzekering zitten er niet in. Dit is een schatting, geen offerte.','Nog niet bevestigd: of een kartbaanbouwer het hoogteverschil haalbaar vindt, en hoe de rechten voor de schermbeelden liggen.']},
+  h4:{ hall:['h4'], color:'#4f7d35', label:'Dagobah', title:'Klimmen in Dagobah', where:'Hal 4, het Amtrium', walk:[455,294,0], tag:'Uitgewerkt als concept',
+    lead:'Een klimparcours door het moeras van Yoda, het onderdeel van Elvin. Zijn klimhal uit Blender staat nu ook in Unreal.',
+    imgs:[
+      {s:'xp/h4_moeras.jpg',c:'<b>Unreal.</b> Het begin van het parcours in het moeras.'},
+      {s:'xp/h4_yoda.jpg',c:'<b>Unreal.</b> De briefing, met Yoda als hologram op de tafel.'},
+      {s:'xp/h4_net.jpg',c:'<b>Unreal.</b> Over het net naar het volgende platform.'},
+      {s:'xp/h4_boom.jpg',c:'<b>Unreal.</b> Het boomparkour met lantaarns.'},
+      {s:'xp/h4_xwing.jpg',c:'<b>Unreal.</b> De X-wing in het moeras.'}],
+    videos:[{s:'xp/rondleiding.mp4#t=83.1,117.8',p:'xp/h4_moeras.jpg',c:'Hal 4 in de rondleiding, gerenderd in Unreal.'}],
+    facts:['Op de route: briefing, moeraspalen, net, boomparkour, zipline, Force jump en de grot.','Het Yoda hologram en de bezoekers zijn voor de film toegevoegd.']},
+  kz:{ hall:['H'], color:'#2f7fc4', label:'Keuzezaal', title:'De keuzezaal', where:'De Europafoyer, tussen de opening en de hallen', walk:[263,255,-Math.PI/2], tag:'Eerste kamer uitgewerkt',
+    lead:'De eerste kamer van de keuze tussen light side en dark side: een raadszaal in de Jedi tempel, met een tafel waarop Yoda en Sidious om de beurt als hologram verschijnen.',
+    imgs:[
+      {s:'xp/kz_yoda.jpg',c:'Als Yoda spreekt is het buiten zonsondergang.'},
+      {s:'xp/kz_sidious.jpg',c:'Als Sidious spreekt wordt het nacht en kleurt de lucht rood.'},
+      {s:'xp/kz_yodadicht.jpg',c:'Yoda als hologram.'},
+      {s:'xp/kz_sidiousdicht.jpg',c:'Sidious als hologram.'},
+      {s:'xp/kz_tempel.jpg',c:'De zaal zit boven in de tempel.'}],
+    videos:[{s:'xp/keuzezaal.mp4',p:'xp/kz_yoda.jpg',c:'De film van de keuzezaal, 2:06 en Engels gesproken. De stemmen zijn met AI gemaakt.'}],
+    facts:['Alleen de figuur die praat is te zien, en de twee hologrammen verstoren elkaars beeld.','Na feedback op eerdere versies zijn de hologrammen duidelijker geworden, staat de zaal in de tempel en is het gesprek korter gemaakt.']}
 };
+const FILMS=[
+  {b:'Rondleiding door de hallen',t:'Rondleiding door drie hallen',w:'Hal 1, Hal 5 en Hal 4, 2:04',l:'Van de vlucht naar de RAI tot in het moeras van Dagobah. Alles is gerenderd in Unreal, met bezoekers en rijdende karts erin.',s:'xp/rondleiding.mp4',p:'xp/h1_boven.jpg'},
+  {b:'De keuzezaal',t:'De keuzezaal',w:'Yoda en Sidious, 2:06, Engels gesproken',l:'Twee hologrammen, een keuze. Yoda en Sidious proberen je allebei over te halen.',s:'xp/keuzezaal.mp4',p:'xp/kz_yoda.jpg'}
+];
 const HALLKEY={};
 for (const b in BUILT) for (const k of BUILT[b].hall) HALLKEY[k]=b;
 
@@ -699,12 +746,13 @@ function setGal(i){
   document.querySelectorAll('#gal .th button').forEach((b,j)=>b.setAttribute('aria-current', j===galIdx));
 }
 function closeInfo(){
-  infoEl.classList.remove('on'); openKey=null;
-  const v=iBody.querySelector('video'); if(v){ try{v.pause();}catch(e){} }
+  infoEl.classList.remove('on','film'); openKey=null;
+  iBody.querySelectorAll('video').forEach(v=>{ try{v.pause();}catch(e){} });
   iBody.innerHTML=''; mini.style.display=''; hintEl.style.display=''; document.getElementById('panel').style.display='';
   for (const b in hotMats) hotMats[b].forEach(m=>m.opacity=0.5);
 }
 function openInfo(k){
+  infoEl.classList.remove('film');
   const b=HALLKEY[k]; const r=R[k];
   document.getElementById('iClose').onclick=closeInfo;
   if (b){
@@ -717,7 +765,7 @@ function openInfo(k){
       '<p>'+esc(B.lead)+'</p>'+
       '<div id="gal"><div class="main"><img id="gImg" alt=""><button class="nav p" aria-label="Vorig beeld">‹</button><button class="nav n" aria-label="Volgend beeld">›</button></div><p class="cap" id="gCap"></p><div class="th">'+
       B.imgs.map((im,j)=>'<button aria-label="Beeld '+(j+1)+'"><img src="'+im.s+'" alt="" loading="lazy"></button>').join('')+'</div></div>'+
-      (B.video?'<video controls playsinline preload="none" poster="'+B.video.p+'" src="'+B.video.s+'"></video><p class="vcap">'+esc(B.video.c)+'</p>':'')+
+      (B.videos||[]).map(v=>'<video controls playsinline preload="none" poster="'+v.p+'" src="'+v.s+'"></video><p class="vcap">'+esc(v.c)+'</p>').join('')+
       '<h3>WAT ER STAAT</h3><ul>'+B.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
       '<div class="acts"><button class="go" id="iGo">Loop door het grijze model</button><button id="iClose2">Sluiten</button></div>';
     iBody.querySelector('.nav.p').onclick=()=>setGal(galIdx-1);
@@ -732,7 +780,7 @@ function openInfo(k){
     document.getElementById('iTag').textContent='Nog niet uitgewerkt';
     document.getElementById('iTitle').textContent=r.n||k;
     document.getElementById('iWhere').textContent= r.m2 ? r.m2.toLocaleString('nl-NL')+' m²' : 'Onderdeel van het grijze model';
-    iBody.innerHTML='<p>Deze plek staat wel in het grijze model, maar er is nog niets voor ontworpen of gebouwd. De uitgewerkte delen zijn de Europahal (Tatooine) en Hal 5 (de podrace kartbaan).</p>'+
+    iBody.innerHTML='<p>Deze plek staat wel in het grijze model, maar er is nog niets voor ontworpen of gebouwd. De uitgewerkte delen zijn de Europahal (Tatooine), Hal 5 (de podrace kartbaan), Hal 4 (Dagobah) en de keuzezaal in de Europafoyer.</p>'+
       '<div class="acts"><button class="go" id="iGo">Loop door het grijze model</button><button id="iClose2">Sluiten</button></div>';
     document.getElementById('iGo').onclick=()=>{ closeInfo(); goTo(r.cx,r.cz,0); };
   }
@@ -745,10 +793,22 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&infoEl.classList.contains('
 /* knoppen in het menu */
 const bbEl=document.getElementById('builtbtns');
 for (const b in BUILT){
-  const bt=document.createElement('button'); bt.className='bb'; bt.innerHTML='<i style="background:'+BUILT[b].color+'"></i>'+esc(BUILT[b].label==='Tatooine'?'Europahal, Tatooine':'Hal 5, Podrace');
+  const bt=document.createElement('button'); bt.className='bb'; bt.innerHTML='<i style="background:'+BUILT[b].color+'"></i>'+esc({h1:'Europahal, Tatooine',h5:'Hal 5, Podrace',h4:'Hal 4, Dagobah',kz:'Keuzezaal'}[b]);
   bt.onclick=()=>{ if(mode!=='over') setMode('over'); openInfo(BUILT[b].hall[0]); };
   bbEl.appendChild(bt);
 }
+/* de twee films */
+function openFilm(F){
+  if(mode!=='over') setMode('over');
+  openKey=null; galB=null; infoEl.style.setProperty('--hot','#1f4fae');
+  document.getElementById('iClose').onclick=closeInfo;
+  document.getElementById('iTag').textContent='Film'; document.getElementById('iTitle').textContent=F.t; document.getElementById('iWhere').textContent=F.w;
+  iBody.innerHTML='<p>'+esc(F.l)+'</p><video controls playsinline preload="metadata" poster="'+F.p+'" src="'+F.s+'"></video><p class="vcap">Schoolproject, niet voor publicatie. Muziek: John Williams. Star Wars is van Lucasfilm en Disney.</p><div class="acts"><button id="iClose2">Sluiten</button></div>';
+  document.getElementById('iClose2').onclick=closeInfo; infoEl.classList.add('film','on'); infoEl.scrollTop=0; mini.style.display='none'; hintEl.style.display='none'; document.getElementById('panel').style.display='none';
+  document.getElementById('iClose').focus({preventScroll:true});
+}
+const fbEl=document.getElementById('filmbtns');
+FILMS.forEach(F=>{ const bt=document.createElement('button'); bt.className='bb'; bt.innerHTML='<i style="background:#1f4fae"></i>'+esc(F.b); bt.onclick=()=>openFilm(F); fbEl.appendChild(bt); });
 
 /* klikken en aanwijzen op de hallen in het overzicht */
 const pRay=new THREE.Raycaster(), pV=new THREE.Vector2();
