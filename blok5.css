@@ -1,3 +1,6 @@
+@font-face{font-family:Muli;font-weight:300 500;src:url(fonts_muli/mulish-latin-400-normal.woff2)}
+@font-face{font-family:Muli;font-weight:600 700;src:url(fonts_muli/mulish-latin-700-normal.woff2)}
+@font-face{font-family:Muli;font-weight:800 900;src:url(fonts_muli/mulish-latin-800-normal.woff2)}
 /* Kop in de stijl van de Blok 5 documenten: paarse balk, titel links, leerdoelcode onderstreept rechtsboven, BLOK 6 eronder */
 .sheet .hd{background:#6b1b7b;color:#fff;height:40mm;padding:0 8mm;display:flex;justify-content:space-between;align-items:center;gap:8mm}
 .sheet .hd h1{margin:0;font-size:8.6mm;line-height:1.12;font-weight:800;letter-spacing:0;text-transform:uppercase;font-family:Muli,Mulish,"Helvetica Neue",Arial,sans-serif}
