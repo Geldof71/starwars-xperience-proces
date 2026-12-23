@@ -700,8 +700,20 @@ const BUILT = {
       {s:'xp/h4_net.jpg',c:'<b>Unreal.</b> Over het net naar het volgende platform.'},
       {s:'xp/h4_boom.jpg',c:'<b>Unreal.</b> Het boomparkour met lantaarns.'},
       {s:'xp/h4_xwing.jpg',c:'<b>Unreal.</b> De X-wing in het moeras.'}],
-    videos:[{s:'xp/rondleiding.mp4#t=83.1,117.8',p:'xp/h4_moeras.jpg',c:'Hal 4 in de rondleiding, gerenderd in Unreal.'}],
+    videos:[{s:'xp/rondleiding.mp4#t=119.6,154.2',p:'xp/h4_moeras.jpg',c:'Hal 4 in de rondleiding, gerenderd in Unreal.'}],
     facts:['Op de route: briefing, moeraspalen, net, boomparkour, zipline, Force jump en de grot.','Het Yoda hologram en de bezoekers zijn voor de film toegevoegd.']},
+  h7:{ hall:['h7'], color:'#d1493a', label:'Geonosis', title:'Lasergamen op Geonosis', where:'Hal 7, 10.460 m²', walk:[385,100,0], tag:'Uitgewerkt als concept',
+    lead:'Een lasergame in de arena van Geonosis, het onderdeel van Stan. In de foyer kies je een kant, in de uitrustkamer krijg je een vest en een blaster, en daarna ga je de arena in.',
+    imgs:[
+      {s:'xp/h7_arena.jpg',c:'<b>Unreal.</b> Het gevecht rond de pilaren van de arena.'},
+      {s:'xp/h7_foyer.jpg',c:'<b>Unreal.</b> De foyer, waar je een kant kiest.'},
+      {s:'xp/h7_blauw.jpg',c:'<b>Unreal.</b> De uitrustkamer van het blauwe team.'},
+      {s:'xp/h7_rood.jpg',c:'<b>Unreal.</b> De uitrustkamer van het rode team.'},
+      {s:'xp/h7_poort.jpg',c:'<b>Unreal.</b> Vanuit de kamer de arena in.'},
+      {s:'xp/h7_wrak.jpg',c:'<b>Unreal.</b> Dekking bij het neergestorte schip.'},
+      {s:'xp/h7_kern.jpg',c:'<b>Unreal.</b> Het rode team bij het kernschip.'}],
+    videos:[{s:'xp/rondleiding.mp4#t=83.1,119.2',p:'xp/h7_arena.jpg',c:'Hal 7 in de rondleiding, gerenderd in Unreal. De muziek is van Stan.'}],
+    facts:['Stan ontwierp de hal in Blender: foyer, twee uitrustkamers, looproutes en de arena.','De spelers, de laserschoten, het zand en de beschilderde horizon zijn voor de film toegevoegd.','Twee heuvels lagen op de looproute naar de arena. In de film loopt daar een kloof doorheen.']},
   kz:{ hall:['H'], color:'#2f7fc4', label:'Keuzezaal', title:'De keuzezaal', where:'De Europafoyer, tussen de opening en de hallen', walk:[263,255,-Math.PI/2], tag:'Eerste kamer uitgewerkt',
     lead:'De eerste kamer van de keuze tussen light side en dark side: een raadszaal in de Jedi tempel, met een tafel waarop Yoda en Sidious om de beurt als hologram verschijnen.',
     imgs:[
@@ -714,7 +726,7 @@ const BUILT = {
     facts:['Alleen de figuur die praat is te zien, en de twee hologrammen verstoren elkaars beeld.','Na feedback op eerdere versies zijn de hologrammen duidelijker geworden, staat de zaal in de tempel en is het gesprek korter gemaakt.']}
 };
 const FILMS=[
-  {b:'Rondleiding door de hallen',t:'Rondleiding door drie hallen',w:'Hal 1, Hal 5 en Hal 4, 2:04',l:'Van de vlucht naar de RAI tot in het moeras van Dagobah. Alles is gerenderd in Unreal, met bezoekers en rijdende karts erin.',s:'xp/rondleiding.mp4',p:'xp/h1_boven.jpg'},
+  {b:'Rondleiding door de hallen',t:'Rondleiding door vier hallen',w:'Hal 1, Hal 5, Hal 7 en Hal 4, 2:40',l:'Van de vlucht naar de RAI tot in het moeras van Dagobah. Alles is gerenderd in Unreal, met bezoekers, rijdende karts en een lasergame in volle gang.',s:'xp/rondleiding.mp4',p:'xp/h1_boven.jpg'},
   {b:'De keuzezaal',t:'De keuzezaal',w:'Yoda en Sidious, 2:06, Engels gesproken',l:'Twee hologrammen, een keuze. Yoda en Sidious proberen je allebei over te halen.',s:'xp/keuzezaal.mp4',p:'xp/kz_yoda.jpg'}
 ];
 const HALLKEY={};
@@ -793,7 +805,7 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&infoEl.classList.contains('
 /* knoppen in het menu */
 const bbEl=document.getElementById('builtbtns');
 for (const b in BUILT){
-  const bt=document.createElement('button'); bt.className='bb'; bt.innerHTML='<i style="background:'+BUILT[b].color+'"></i>'+esc({h1:'Europahal, Tatooine',h5:'Hal 5, Podrace',h4:'Hal 4, Dagobah',kz:'Keuzezaal'}[b]);
+  const bt=document.createElement('button'); bt.className='bb'; bt.innerHTML='<i style="background:'+BUILT[b].color+'"></i>'+esc({h1:'Europahal, Tatooine',h5:'Hal 5, Podrace',h4:'Hal 4, Dagobah',h7:'Hal 7, Geonosis',kz:'Keuzezaal'}[b]);
   bt.onclick=()=>{ if(mode!=='over') setMode('over'); openInfo(BUILT[b].hall[0]); };
   bbEl.appendChild(bt);
 }

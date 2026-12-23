@@ -12,5 +12,5 @@
 
 # Films in aflevering 12
 
-- Muziek: John Williams (Main Title, Tatooine Theme, The Pod Race, The Force Theme). Alleen voor school, niet voor publicatie.
+- Muziek: John Williams (Main Title, Tatooine Theme, The Pod Race, The Force Theme) en in Hal 7 de intro van Stan (gemaakt met ElevenLabs). Alleen voor school, niet voor publicatie.
 - Stemmen in de keuzezaal zijn gemaakt met AI.
