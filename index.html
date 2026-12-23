@@ -446,7 +446,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    T('PV3.3 Onderzoeksrapport','Beroepsrol: creative technologist. We houden rekening met de wensen van de opdrachtgever. Hier staat de feedback op de productdemo en hoe we die verwerken.'),
    {type:'embed',src:'feedback_4.html',cap:'',nocap:true,manual:true}
   ]}});
-  EPS.forEach(function(e){if(e.id===10){e.title='LV4.3: Smart Gen Clubs';e.sum='De Smart Gen Clubs: week 1 audiovisueel onderzoek met onze 50 Star Wars beelden en top 10, en de excursie naar het Mediapark met onze film DANNY.';e.status='Eerste versie';e.slides=[
+  EPS.forEach(function(e){if(e.id===10){e.title='LV4.3: Smart Gen Clubs';e.sum='De Smart Gen Clubs: week 1 audiovisueel onderzoek met onze 50 Star Wars beelden en top 10, de excursie naar het Mediapark met onze film DANNY, en een eigen Smart Gen Club over Dario Amodei.';e.status='Eerste versie';e.slides=[
    T('LV4.3 Smart Gen Clubs','Beroepsrol: mediamaker van de toekomst. Hier staan de Smart Gen Clubs met mijn antwoorden. Week 1 ging over audiovisueel onderzoek: we verzamelden 50 Star Wars beelden en kozen een top 10. Daarna de excursie naar het Mediapark in Hilversum.'),
    {type:'embed',src:'sgc_wk1.html',cap:'',nocap:true,manual:true},
    {type:'embed',src:'sgc_wk1_formulier.html',cap:'',nocap:true,manual:true},
@@ -454,7 +454,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    {type:'embed',src:'sgc_wk1_top10.html',cap:'',nocap:true,manual:true},
    {type:'embed',src:'sgc_wk1_top10b.html',cap:'',nocap:true,manual:true},
    {type:'embed',src:'sgc_mediapark.html',cap:'',nocap:true,manual:true},
-   {type:'video',src:'sgc/DANNY_mediapark.mp4',poster:'sgc/danny_poster.jpg',manual:true}
+   {type:'video',src:'sgc/DANNY_mediapark.mp4',poster:'sgc/danny_poster.jpg',manual:true},
+   {type:'embed',src:'sgc_dario.html',cap:'',nocap:true,manual:true}
   ]}});
   EPS.forEach(function(e){if(e.id===9){e.title='LV1.3: POP';e.sum='Mijn persoonlijk ontwikkelplan en het logboek per week, elk op een A4.';e.slides=[
    T('LV1.3 POP','Beroepsrol: mediamaker van de toekomst. Mijn persoonlijk ontwikkelplan voor blok 6, met daarna het logboek per week. Elke pagina is een A4 die je kan printen of opslaan als PDF.'),
@@ -754,7 +755,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     }
   }
 
-  var PDFS={"1": {"f": "pdf/Aflevering_1_MH1.3_De_missie_de_RAI.pdf", "n": 11, "p": "pdf/e1-", "z": 2}, "2": {"f": "pdf/Aflevering_2_MH2.3_Toekomstverkenningen.pdf", "n": 9, "p": "pdf/e2-", "z": 1}, "3": {"f": "pdf/Aflevering_3_PV2.3_SMP_Filmfestival.pdf", "n": 1, "p": "pdf/e3-", "z": 1}, "4": {"f": "pdf/Aflevering_4_PV3.3_Onderzoeksrapport.pdf", "n": 2, "p": "pdf/e4-", "z": 1}, "5": {"f": "pdf/Aflevering_5_S3.3_Creative_Pivots.pdf", "n": 4, "p": "pdf/e5-", "z": 1}, "6": {"f": "pdf/Aflevering_6_S4.3_Samenwerkingsdocumentatie.pdf", "n": 1, "p": "pdf/e6-", "z": 1}, "7": {"f": "pdf/Aflevering_7_C1.3_Presentaties.pdf", "n": 19, "p": "pdf/e7-", "z": 2}, "8": {"f": "pdf/Aflevering_8_C4.3_10_pager.pdf", "n": 1, "p": "pdf/e8-", "z": 1}, "9": {"f": "pdf/Aflevering_9_LV1.3_POP.pdf", "n": 23, "p": "pdf/e9-", "z": 2}, "10": {"f": "pdf/Aflevering_10_LV4.3_Smart_Gen_Clubs.pdf", "n": 7, "p": "pdf/e10-", "z": 1}, "11": {"f": "pdf/Aflevering_11_Feedback.pdf", "n": 4, "p": "pdf/e11-", "z": 1}};
+  var PDFS={"1": {"f": "pdf/Aflevering_1_MH1.3_De_missie_de_RAI.pdf", "n": 11, "p": "pdf/e1-", "z": 2}, "2": {"f": "pdf/Aflevering_2_MH2.3_Toekomstverkenningen.pdf", "n": 9, "p": "pdf/e2-", "z": 1}, "3": {"f": "pdf/Aflevering_3_PV2.3_SMP_Filmfestival.pdf", "n": 1, "p": "pdf/e3-", "z": 1}, "4": {"f": "pdf/Aflevering_4_PV3.3_Onderzoeksrapport.pdf", "n": 2, "p": "pdf/e4-", "z": 1}, "5": {"f": "pdf/Aflevering_5_S3.3_Creative_Pivots.pdf", "n": 4, "p": "pdf/e5-", "z": 1}, "6": {"f": "pdf/Aflevering_6_S4.3_Samenwerkingsdocumentatie.pdf", "n": 1, "p": "pdf/e6-", "z": 1}, "7": {"f": "pdf/Aflevering_7_C1.3_Presentaties.pdf", "n": 19, "p": "pdf/e7-", "z": 2}, "8": {"f": "pdf/Aflevering_8_C4.3_10_pager.pdf", "n": 1, "p": "pdf/e8-", "z": 1}, "9": {"f": "pdf/Aflevering_9_LV1.3_POP.pdf", "n": 23, "p": "pdf/e9-", "z": 2}, "10": {"f": "pdf/Aflevering_10_LV4.3_Smart_Gen_Clubs.pdf", "n": 8, "p": "pdf/e10-", "z": 1}, "11": {"f": "pdf/Aflevering_11_Feedback.pdf", "n": 4, "p": "pdf/e11-", "z": 1}};
   PDFS[9].t='Eerst het POP van hardskill en softskill, daarna het logboek per week. Dit is de PDF die ik inlever.';PDFS[10].t='De Smart Gen Club formulieren van deze aflevering. Dit is de PDF die ik inlever.';PDFS[2].t='Impact assessment en Future Worldbuilding van het karten in Hal 5. Dit is de PDF die ik inlever. Alle beelden en infographics uit de aflevering staan in de bijlage.';PDFS[2].x='pdf/Bijlage_Aflevering_2_alle_beelden.pdf';PDFS[11].t='De feedbackpunten van deze aflevering, elk op een eigen A4. Dit is de PDF die ik inlever.';
   var pv={d:null,i:1};
   function pvShow(i){var d=pv.d;if(!d)return;pv.i=Math.max(1,Math.min(d.n,i));var k=String(pv.i);while(k.length<d.z)k='0'+k;
